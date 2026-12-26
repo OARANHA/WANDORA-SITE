@@ -2756,3 +2756,98 @@ body {
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/* ============================================================
+   Planos / loja
+   ============================================================ */
+
+.pricing {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 2.25rem;
+  align-items: stretch;
+}
+
+.price-card {
+  position: relative;
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--hs);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.price-card.featured {
+  background: var(--acid);
+  box-shadow: var(--hs-lg);
+}
+
+.price-badge {
+  position: absolute;
+  top: -14px;
+  right: 20px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  background: var(--ink);
+  color: var(--acid);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+.price-name {
+  font-family: var(--font-dela), sans-serif;
+  text-transform: uppercase;
+  font-size: 1.6rem;
+  line-height: 1.05;
+}
+
+.price-value {
+  font-family: var(--font-dela), sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  line-height: 1;
+  margin-top: 6px;
+}
+
+.price-value span {
+  font-size: 1.1rem;
+  color: var(--ink-60);
+}
+
+.price-annual {
+  font-weight: 700;
+  color: var(--ink-60);
+}
+
+.price-list {
+  margin-top: 10px;
+  font-size: 0.98rem;
+}
+
+.price-cta {
+  margin-top: auto;
+  width: 100%;
+}
+
+.price-note {
+  margin-top: 1.75rem;
+  color: var(--ink-60);
+  font-size: 1rem;
+}
+
+.price-note a {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+}

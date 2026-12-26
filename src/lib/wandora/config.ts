@@ -26,3 +26,10 @@ export const API = {
   lead: "/api/wandora/lead",
   plan: "/api/wandora/plan",
 } as const;
+
+// Links de pagamento (Stripe Payment Links).
+// Vazio = botão cai no diagnóstico. Cole o link aqui e faça o deploy.
+export const CHECKOUT = {
+  funcionario: "",
+  elus360: "",
+} as const;

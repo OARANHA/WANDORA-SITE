@@ -6,6 +6,7 @@ import { Hero } from "@/components/wandora/hero";
 import { Marquee } from "@/components/wandora/marquee";
 import { Thesis } from "@/components/wandora/thesis";
 import { Team } from "@/components/wandora/team";
+import { Pricing } from "@/components/wandora/pricing";
 import { Cursor } from "@/components/wandora/cursor";
 import {
   ScreenOpening,
@@ -117,6 +118,8 @@ export default function Home() {
         <Thesis />
 
         <Team />
+
+        <Pricing />
 
         {/* ------------------ diagnóstico ------------------ */}
         <section className="diag shell" id="diagnostico" aria-label="Diagnóstico de IA">
