@@ -21,10 +21,15 @@ export function Nav() {
           <a href="#faq">FAQ</a>
         </div>
 
-        <a href="#diagnostico" className="nav-cta">
-          Fazer o diagnóstico
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </a>
+        <div className="nav-actions">
+          <a href="https://app.wandora.com.br" className="nav-login">
+            Entrar
+          </a>
+          <a href="#diagnostico" className="nav-cta">
+            Fazer o diagnóstico
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </nav>
     </div>
   );
