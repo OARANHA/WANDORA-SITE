@@ -2780,7 +2780,8 @@ html.wandora-cursor-active * {
   line-height: 1.55;
 }
 
-.footer-news label {
+.footer-news label,
+.footer-news-label {
   display: block;
   font-family: var(--font-mono), monospace;
   text-transform: uppercase;
@@ -2788,7 +2789,15 @@ html.wandora-cursor-active * {
   font-size: 0.66rem;
   font-weight: 700;
   color: var(--acid);
-  margin-bottom: 10px;
+  margin: 0 0 10px;
+}
+
+.news-soon {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--paper-70);
+  max-width: 420px;
 }
 
 .news-form {
@@ -2888,6 +2897,16 @@ html.wandora-cursor-active * {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+}
+
+.footer-soon {
+  display: inline-block;
+  color: var(--paper-70);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: default;
 }
 
 .footer-bottom {
@@ -4244,4 +4263,108 @@ html.wandora-cursor-active * {
   .elus-mascot {
     width: min(210px, 56%);
   }
+}
+
+
+/* ============================================================
+   POLÍTICA DE PRIVACIDADE (rascunho)
+   ============================================================ */
+
+.privacy-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.privacy-main {
+  flex: 1;
+  padding: clamp(2rem, 5vw, 4rem) 0 4rem;
+}
+
+.privacy-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  text-decoration: none;
+  margin-bottom: 2rem;
+}
+
+.privacy-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.privacy-title {
+  font-family: var(--font-dela), sans-serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+
+.privacy-draft {
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--acid);
+  color: var(--ink);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0 2.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+
+.privacy-draft strong {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  margin-bottom: 6px;
+}
+
+.privacy-main section {
+  max-width: 760px;
+  margin-bottom: 2rem;
+}
+
+.privacy-main h2 {
+  font-family: var(--font-dela), sans-serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  line-height: 1.1;
+  margin: 0 0 0.75rem;
+}
+
+.privacy-main p,
+.privacy-main li {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.privacy-main ul {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.privacy-pending {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  padding: 2px 6px;
+  background: #fff;
 }

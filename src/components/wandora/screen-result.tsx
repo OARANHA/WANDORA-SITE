@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   TRAILS,
   roiDefaultsFrom,
@@ -28,10 +28,13 @@ export function ScreenResult({
   resultRef: React.RefObject<HTMLDivElement | null>;
 }) {
   const trail = TRAILS[result.trailKey];
-  const [waBase] = useState(
-    () =>
-      `https://wa.me/${WANDORA.whatsapp}?text=${encodeURIComponent(trail.waText)}`
-  );
+  // Só monta link de WhatsApp quando há número real configurado.
+  // Sem número, o formulário de lead continua funcionando sem botão de WhatsApp.
+  const waBase = useMemo(() => {
+    const number = WANDORA.whatsapp.replace(/\D/g, "");
+    if (!number) return null;
+    return `https://wa.me/${number}?text=${encodeURIComponent(trail.waText)}`;
+  }, [trail.waText]);
 
   const roiDefaults = useMemo(
     () => roiDefaultsFrom(answers, result.trailKey),

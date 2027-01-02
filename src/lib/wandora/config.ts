@@ -11,9 +11,10 @@ export const WANDORA = {
     "A Wandora cria Funcionários Digitais com Inteligência Artificial: agentes que atendem, vendem, qualificam e operam processos de ponta a ponta — 24 horas por dia.",
   url: "https://wandora.com.br",
 
-  // ⚠️ TROCAR pelo número real do WhatsApp comercial da Wandora
-  // Formato internacional sem "+" nem espaços: 55 + DDD + número
-  whatsapp: "5511999999999",
+  // WhatsApp comercial: PENDENTE de número real confirmado pela Wandora.
+  // Vazio = nenhum botão ou link de WhatsApp é exibido no site (sem placeholder).
+  // Formato quando configurado: internacional, sem "+" nem espaços (55 + DDD + número).
+  whatsapp: "",
 
   // Nome da assistente digital da Wandora (atende o WhatsApp)
   assistantName: "Ana",

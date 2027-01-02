@@ -38,6 +38,8 @@ jobs:
 
       - name: Verify team cards
         run: node scripts/verify-team-cards.mjs
+      - name: Verify reliable links and trust items
+        run: node scripts/verify-links-confiaveis.mjs
 
       - name: Typecheck
         run: bun run typecheck

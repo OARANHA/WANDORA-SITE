@@ -15,7 +15,8 @@
     "verify:ana": "node scripts/verify-ana-porta-de-entrada.mjs",
     "verify:cursor": "node scripts/verify-cursor.mjs",
     "verify:elus360": "node scripts/verify-separacao-wandora-elus360.mjs",
-    "verify:equipe": "node scripts/verify-team-cards.mjs"
+    "verify:equipe": "node scripts/verify-team-cards.mjs",
+    "verify:links": "node scripts/verify-links-confiaveis.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

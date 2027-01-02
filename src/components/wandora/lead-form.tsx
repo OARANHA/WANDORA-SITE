@@ -12,7 +12,7 @@ export function LeadForm({
   trailKey,
 }: {
   diagnosticId: string | null;
-  waHref: string;
+  waHref: string | null;
   trailKey: string;
 }) {
   const [name, setName] = useState("");
@@ -24,7 +24,9 @@ export function LeadForm({
   const [statusMsg, setStatusMsg] = useState("");
 
   // deep-link do WhatsApp recompõe com nome/empresa sem estado derivado.
+  // Sem número real configurado (waHref nulo), nenhum link de WhatsApp é exibido.
   const liveWa = useMemo(() => {
+    if (!waHref) return null;
     try {
       const url = new URL(waHref);
       const text = url.searchParams.get("text") || "";
@@ -79,12 +81,14 @@ export function LeadForm({
   return (
     <div className="capture" id="captura">
       <h3>
-        Leve esse diagnóstico pra {WANDORA.assistantName} no WhatsApp
+        {liveWa
+          ? `Leve esse diagnóstico pra ${WANDORA.assistantName} no WhatsApp`
+          : "Deixe seu contato e o time Wandora te chama"}
       </h3>
       <p className="sub">
-        Toque no botão: a mensagem já vai montada com a sua trilha e o seu
-        contexto. Você envia, a {WANDORA.assistantName} responde na hora — sem
-        formulário, sem espera. Ou deixe seu contato e o time Wandora te chama.
+        {liveWa
+          ? `Toque no botão: a mensagem já vai montada com a sua trilha e o seu contexto. Você envia, a ${WANDORA.assistantName} responde na hora — sem formulário, sem espera. Ou deixe seu contato e o time Wandora te chama.`
+          : "Preencha os campos abaixo e envie: o time Wandora recebe o seu diagnóstico e entra em contato com você."}
       </p>
 
       <form onSubmit={handleSubmit}>
@@ -159,22 +163,24 @@ export function LeadForm({
             <Send className="h-4 w-4" aria-hidden="true" />
             {status === "loading" ? "Enviando…" : "Quero que a Wandora me chame"}
           </button>
-          <a
-            id="cap-wa"
-            href={liveWa}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-paper"
-            onClick={() => {
-              void fetch(API.events, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ type: "whatsapp_click", trailKey }),
-              }).catch(() => undefined);
-            }}
-          >
-            Enviar pro WhatsApp agora →
-          </a>
+          {liveWa && (
+            <a
+              id="cap-wa"
+              href={liveWa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-paper"
+              onClick={() => {
+                void fetch(API.events, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ type: "whatsapp_click", trailKey }),
+                }).catch(() => undefined);
+              }}
+            >
+              Enviar pro WhatsApp agora →
+            </a>
+          )}
         </div>
 
         <p
