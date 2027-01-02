@@ -17,7 +17,7 @@ Ao lado, o caminho menor **Quero falar com gente antes** abre um formulário com
 ## O que mudou
 
 - `src/app/contratar/page.tsx` (novo): jornada em três perguntas, balão, expressões, chip de preço, estado de carregamento/erro/sucesso, link final de pagamento e caminho humano.
-- `src/components/wandora/AssistantCharacter.tsx` (novo): planta única dos mascotes oficiais (Ana/Félix), paletas do ADR 0472 rev. 2, expressões `idle`, `thinking` e `happy`; sem imagem externa.
+- `src/components/wandora/AssistantCharacter.tsx` (novo): Ana usa a arte oficial local `public/wandora/ana_logo.png` (fornecida pelo Aranha em 2027-01-02); Félix mantém a planta única em SVG (ADR 0472 rev. 2), com expressões `idle`, `thinking` e `happy`; sem imagem externa.
 - `src/app/api/wandora/contratar/route.ts` (novo): validação/honeypot/rate-limit, leitura do token por arquivo (ou env só do servidor), chamada ao intake com `Idempotency-Key`, validação de preço/modo teste e registro em `HireRequest`.
 - `src/app/api/wandora/falar-com-gente/route.ts` (novo): contato humano com consentimento, rate-limit e registro em `HumanContact`.
 - `src/lib/wandora/intake.ts` (novo): configuração validada do intake (URL interna exata, HTTPS ou host privado, token 24+ caracteres) e limite de tentativas.
