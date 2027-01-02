@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { AssistantCharacter } from "./AssistantCharacter";
 
 interface Plan {
   name: string;
@@ -78,12 +79,20 @@ export function Pricing() {
         ))}
 
         <aside className="price-side-door" data-testid="elus360-side-door">
-          <span className="price-side-kicker">Porta lateral</span>
-          <p>Precisa só do sistema de atendimento?</p>
-          <a href="/elus360">
-            Conheça o ELUS360
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <AssistantCharacter
+            variant="felix"
+            expression="happy"
+            className="price-side-mascot"
+            title="Félix, assistente do ELUS360"
+          />
+          <div className="price-side-copy">
+            <span className="price-side-kicker">Porta lateral</span>
+            <p>Precisa só do sistema de atendimento?</p>
+            <a href="/elus360">
+              Conheça o ELUS360
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
         </aside>
       </div>
 

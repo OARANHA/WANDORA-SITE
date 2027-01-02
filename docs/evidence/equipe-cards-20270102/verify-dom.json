@@ -44,10 +44,14 @@
         "ctaDisabled": true,
         "ctaAriaDisabled": "true",
         "soonNote": "Lançamento em breve",
-        "mascotTag": "svg",
-        "mascotSrc": null,
+        "mascotTag": "img",
+        "mascotSrc": "/wandora/team/vega.webp",
         "mascotTestid": "assistant-character-vega",
-        "mascotNatural": null,
+        "mascotNatural": {
+          "w": 300,
+          "h": 312,
+          "complete": true
+        },
         "accent": "#ff5cae",
         "glow": "rgba(255, 92, 174, 0.34)",
         "rect": {
@@ -69,10 +73,14 @@
         "ctaDisabled": true,
         "ctaAriaDisabled": "true",
         "soonNote": "Lançamento em breve",
-        "mascotTag": "svg",
-        "mascotSrc": null,
+        "mascotTag": "img",
+        "mascotSrc": "/wandora/team/noe.webp",
         "mascotTestid": "assistant-character-noe",
-        "mascotNatural": null,
+        "mascotNatural": {
+          "w": 262,
+          "h": 342,
+          "complete": true
+        },
         "accent": "#35a2ff",
         "glow": "rgba(53, 162, 255, 0.34)",
         "rect": {
@@ -94,10 +102,14 @@
         "ctaDisabled": true,
         "ctaAriaDisabled": "true",
         "soonNote": "Lançamento em breve",
-        "mascotTag": "svg",
-        "mascotSrc": null,
+        "mascotTag": "img",
+        "mascotSrc": "/wandora/team/iris.webp",
         "mascotTestid": "assistant-character-iris",
-        "mascotNatural": null,
+        "mascotNatural": {
+          "w": 290,
+          "h": 371,
+          "complete": true
+        },
         "accent": "#a77bff",
         "glow": "rgba(167, 123, 255, 0.34)",
         "rect": {
@@ -119,10 +131,14 @@
         "ctaDisabled": true,
         "ctaAriaDisabled": "true",
         "soonNote": "Lançamento em breve",
-        "mascotTag": "svg",
-        "mascotSrc": null,
+        "mascotTag": "img",
+        "mascotSrc": "/wandora/team/fenix.webp",
         "mascotTestid": "assistant-character-fenix",
-        "mascotNatural": null,
+        "mascotNatural": {
+          "w": 222,
+          "h": 374,
+          "complete": true
+        },
         "accent": "#ff7a2f",
         "glow": "rgba(255, 122, 47, 0.34)",
         "rect": {
@@ -196,10 +212,14 @@
         "ctaDisabled": true,
         "ctaAriaDisabled": "true",
         "soonNote": "Lançamento em breve",
-        "mascotTag": "svg",
-        "mascotSrc": null,
+        "mascotTag": "img",
+        "mascotSrc": "/wandora/team/vega.webp",
         "mascotTestid": "assistant-character-vega",
-        "mascotNatural": null,
+        "mascotNatural": {
+          "w": 300,
+          "h": 312,
+          "complete": true
+        },
         "accent": "#ff5cae",
         "glow": "rgba(255, 92, 174, 0.34)",
         "rect": {
@@ -221,10 +241,14 @@
         "ctaDisabled": true,
         "ctaAriaDisabled": "true",
         "soonNote": "Lançamento em breve",
-        "mascotTag": "svg",
-        "mascotSrc": null,
+        "mascotTag": "img",
+        "mascotSrc": "/wandora/team/noe.webp",
         "mascotTestid": "assistant-character-noe",
-        "mascotNatural": null,
+        "mascotNatural": {
+          "w": 262,
+          "h": 342,
+          "complete": true
+        },
         "accent": "#35a2ff",
         "glow": "rgba(53, 162, 255, 0.34)",
         "rect": {
@@ -246,10 +270,14 @@
         "ctaDisabled": true,
         "ctaAriaDisabled": "true",
         "soonNote": "Lançamento em breve",
-        "mascotTag": "svg",
-        "mascotSrc": null,
+        "mascotTag": "img",
+        "mascotSrc": "/wandora/team/iris.webp",
         "mascotTestid": "assistant-character-iris",
-        "mascotNatural": null,
+        "mascotNatural": {
+          "w": 290,
+          "h": 371,
+          "complete": true
+        },
         "accent": "#a77bff",
         "glow": "rgba(167, 123, 255, 0.34)",
         "rect": {
@@ -271,10 +299,14 @@
         "ctaDisabled": true,
         "ctaAriaDisabled": "true",
         "soonNote": "Lançamento em breve",
-        "mascotTag": "svg",
-        "mascotSrc": null,
+        "mascotTag": "img",
+        "mascotSrc": "/wandora/team/fenix.webp",
         "mascotTestid": "assistant-character-fenix",
-        "mascotNatural": null,
+        "mascotNatural": {
+          "w": 222,
+          "h": 374,
+          "complete": true
+        },
         "accent": "#ff7a2f",
         "glow": "rgba(255, 122, 47, 0.34)",
         "rect": {

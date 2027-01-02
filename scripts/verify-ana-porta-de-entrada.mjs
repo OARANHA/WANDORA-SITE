@@ -22,27 +22,19 @@ const pricing = read("src/components/wandora/pricing.tsx");
 const ci = read(".github/workflows/ci.yml");
 const packageJson = JSON.parse(read("package.json"));
 
-// 1) Identidade: Ana usa a arte oficial local; Félix mantém a planta única em SVG.
-check((character.match(/<svg\b/g) ?? []).length === 1, "Félix deve manter exatamente um SVG (planta única)");
-check(character.includes('src="/wandora/ana_logo.png"'), "Ana deve usar a arte oficial /wandora/ana_logo.png");
-check(character.includes('data-testid="assistant-character-ana"'), "variante Ana deve expor data-testid próprio");
+// 1) Identidade: todas as variantes usam as artes oficiais locais (sem SVG placeholder).
+check((character.match(/<svg\b/g) ?? []).length === 0, "personagens devem usar as artes oficiais, sem SVG placeholder");
+check(character.includes('src: "/wandora/ana_logo.png"'), "Ana deve usar a arte oficial /wandora/ana_logo.png");
+check(character.includes('src: "/wandora/team/felix.webp"'), "Félix deve usar a arte oficial /wandora/team/felix.webp");
+check(character.includes("`assistant-character-${variant}`"), "variantes devem expor data-testid próprio");
+check(character.includes("data-expression={expression}"), "expressão deve ser preservada em data-expression");
 check(existsSync(resolve(root, "public/wandora/ana_logo.png")), "asset oficial da Ana ausente em public/wandora/ana_logo.png");
+for (const asset of ["vega", "noe", "iris", "fenix", "felix"]) {
+  check(existsSync(resolve(root, `public/wandora/team/${asset}.webp`)), `asset oficial ausente em public/wandora/team/${asset}.webp`);
+}
 check(!/(?:src|href)=["']https?:\/\//.test(character) && !/url\(["']?https?:\/\//.test(character), "personagem não pode carregar imagem externa");
-check(character.includes("ASSISTANT_CHARACTER_PALETTES"), "paletas oficiais ausentes");
-const anaBlock = character.slice(character.indexOf("ana: {"), character.indexOf("};", character.indexOf("ana: {")));
-for (const color of ["#d9ff08", "#e0f808", "#c0f000", "#d9fa10", "#a6d400"]) {
-  check(anaBlock.includes(color), `paleta ana sem a cor oficial ${color}`);
-}
-const felixBlock = character.slice(character.indexOf("felix: {"), character.indexOf("ana: {"));
-for (const color of ["#008ffe", "#a532fb", "#00e8f8", "#d13dff"]) {
-  check(felixBlock.includes(color), `paleta felix sem a cor oficial ${color}`);
-}
-check(character.includes('brand: "wandora"') && character.includes('brand: "elus"'), "marca do emblema por variante ausente");
-check(character.includes("M114.5 191") || character.includes("M109 173.5"), "emblema W da Ana ausente");
-check(character.includes("C115 172 104 172 104 182"), "emblema infinito do Félix ausente");
+check(character.includes("ASSISTANT_CHARACTER_ART"), "mapa de artes oficiais ausente");
 check(character.includes('"idle" | "thinking" | "happy"'), "expressões idle/thinking/happy ausentes");
-check(character.includes("data-expression={expression}"), "expressão do visor não é exposta no SVG");
-check(character.includes("expression === \"happy\"") && character.includes("expression === \"thinking\""), "variação de visor para pensando/feliz ausente");
 check(character.includes('variant = "ana"'), "variante padrão deve ser ana");
 check(!character.includes("fetch(") && !character.includes("localStorage"), "personagem deve ser puramente visual");
 

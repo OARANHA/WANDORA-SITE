@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
@@ -11,6 +11,7 @@ const check = (condition, message) => {
 
 const team = read("src/components/wandora/team.tsx");
 const character = read("src/components/wandora/AssistantCharacter.tsx");
+const pricing = read("src/components/wandora/pricing.tsx");
 const css = read("src/app/globals.css");
 const config = read("src/lib/wandora/config.ts");
 const ci = read(".github/workflows/ci.yml");
@@ -26,7 +27,7 @@ check(
 // 2) Ana: arte oficial (mesma de /contratar), preço visível e botão para /contratar.
 check(team.includes('variant: "ana"'), "card da Ana deve usar a variante ana");
 check(team.includes("AssistantCharacter"), "cards devem usar o mascote oficial (AssistantCharacter)");
-check(character.includes('src="/wandora/ana_logo.png"'), "Ana deve continuar usando a arte oficial /wandora/ana_logo.png");
+check(character.includes('src: "/wandora/ana_logo.png"'), "Ana deve continuar usando a arte oficial /wandora/ana_logo.png");
 check(existsSync(resolve(root, "public/wandora/ana_logo.png")), "asset oficial da Ana ausente em public/wandora/ana_logo.png");
 check(team.includes('import { ANA_HIRE } from "@/lib/wandora/config"'), "card da Ana deve ler o preço de ANA_HIRE");
 check(team.includes("{ANA_HIRE.priceLabel}"), "preço oficial deve aparecer no card da Ana");
@@ -54,20 +55,27 @@ for (const e of soon) {
     `card de ${e.nome} deve estar como Em breve (available: false)`
   );
   check(!team.includes(`Contratar a ${e.nome}`), `card de ${e.nome} não pode prometer contratação`);
-  const palette = character.slice(character.indexOf(`${e.variant}: {`), character.indexOf("};", character.indexOf(`${e.variant}: {`)));
-  check(palette.length > 0 && palette.includes(`brand: "wandora"`), `paleta ${e.variant} deve manter a marca Wandora (emblema W)`);
-  check(palette.includes(e.cor), `paleta ${e.variant} deve conter a cor própria ${e.cor}`);
+  const artSrc = `/wandora/team/${e.variant}.webp`;
+  const artFile = `public/wandora/team/${e.variant}.webp`;
+  check(character.includes(`src: "${artSrc}"`), `variante ${e.variant} deve usar a arte oficial ${artSrc}`);
+  check(existsSync(resolve(root, artFile)), `asset oficial de ${e.nome} ausente em ${artFile}`);
+  check(existsSync(resolve(root, artFile)) && statSync(resolve(root, artFile)).size > 8000, `asset oficial de ${e.nome} vazio ou suspeito em ${artFile}`);
 }
-check(
-  character.includes('if (variant === "ana")') &&
-    character.includes('variant === "vega"') &&
-    character.includes('variant === "noe"') &&
-    character.includes('variant === "iris"'),
-  "variantes novas devem cair na mesma planta SVG do mascote (só a Ana usa a arte oficial)"
-);
-check((character.match(/<svg\b/g) ?? []).length === 1, "mascotes devem manter uma única planta SVG (sem robô novo)");
+const officialArt = [
+  ["vega", "/wandora/team/vega.webp"],
+  ["noe", "/wandora/team/noe.webp"],
+  ["iris", "/wandora/team/iris.webp"],
+  ["fenix", "/wandora/team/fenix.webp"],
+  ["felix", "/wandora/team/felix.webp"],
+];
+for (const [id, src] of officialArt) {
+  check(character.includes(`src: "${src}"`), `arte oficial de ${id} deve estar em AssistantCharacter (${src})`);
+  check(existsSync(resolve(root, `public${src}`)), `asset oficial ausente em public${src}`);
+}
+check((character.match(/<svg\b/g) ?? []).length === 0, "mascotes devem usar as artes oficiais, sem placeholder SVG");
 check(character.includes('data-testid={`assistant-character-${variant}`}'), "variantes devem expor data-testid próprio");
-check(character.includes('src="/wandora/ana_logo.png"'), "variante ana deve continuar com a arte oficial");
+check(character.includes('data-expression={expression}'), "variantes devem preservar data-expression");
+check(character.includes('src: "/wandora/ana_logo.png"'), "variante ana deve continuar com a arte oficial");
 check(
   !/(?:src|href)=["']https?:\/\//.test(character) &&
     !/url\(["']?https?:\/\//.test(character) &&
@@ -105,10 +113,15 @@ for (const forbidden of ["ELUS360", "Paperclip", "Stripe", "webhook", "metadata"
   check(!team.includes(forbidden), `equipe não deve conter jargão interno: ${forbidden}`);
 }
 
-// 6) Estilos do palco e do botão em breve.
+// 6) Estilos do palco (fundo creme igual ao card da Ana), botão Em breve e porta lateral com Félix.
 check(css.includes(".emp-stage") && css.includes(".emp-stage .emp-mascot"), "estilos do palco dos mascotes ausentes");
+const stageCss = css.slice(css.indexOf(".emp-stage {"), css.indexOf("}", css.indexOf(".emp-stage {")));
+check(stageCss.includes("var(--paper)"), "palco do mascote deve usar o fundo creme do card (var(--paper))");
+check(!stageCss.includes("var(--ink)"), "palco do mascote não pode voltar ao fundo escuro");
 check(css.includes(".emp-cta-soon") && css.includes(".emp-soon-note"), "estilos do botão Em breve ausentes");
 check(css.includes("var(--emp-accent)") && css.includes("var(--emp-glow"), "cores próprias por card não são aplicadas no estilo");
+check(pricing.includes("AssistantCharacter") && pricing.includes('variant="felix"') && pricing.includes("price-side-mascot"), "porta lateral deve exibir o Félix com a arte oficial");
+check(css.includes(".price-side-mascot"), "estilo do Félix na porta lateral ausente");
 
 // 7) Verificação na CI.
 check(packageJson.scripts?.["verify:equipe"] === "node scripts/verify-team-cards.mjs", "script verify:equipe ausente");

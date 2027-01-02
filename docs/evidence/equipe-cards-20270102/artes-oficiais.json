@@ -1,0 +1,41 @@
+{
+  "transferId": "d2013142-7ebb-49b0-bf41-98bc889294c0",
+  "createdAt": "2027-01-02T18:41:50.099Z",
+  "anexos": [
+    {
+      "arquivo": "vega.jpg",
+      "bytes": 24740,
+      "sha256": "82e3761d025209ce6b709ae71ab3656390fb89dc8452a0f7f3053b05702b9da0",
+      "mime": "image/jpeg",
+      "uso": "Vega — Prospecção ativa"
+    },
+    {
+      "arquivo": "noe.jpg",
+      "bytes": 25592,
+      "sha256": "569f0d4a02021ba225481071ade49730732c1e2d0b4f90d91380304588814e9e",
+      "mime": "image/jpeg",
+      "uso": "Noé — Financeiro"
+    },
+    {
+      "arquivo": "iris.jpg",
+      "bytes": 24986,
+      "sha256": "97ffe1b88762c1bfe8493d645e2e61f03eb40f4af01a389f88cd36650812b067",
+      "mime": "image/jpeg",
+      "uso": "Íris — Inteligência do negócio"
+    },
+    {
+      "arquivo": "fenix.jpg",
+      "bytes": 24277,
+      "sha256": "adf5aab05e8eaf72923e5ac47a0fb7d173a70aea49572e6988b0f3f91f13c4b1",
+      "mime": "image/jpeg",
+      "uso": "Fênix — Resgate de clientes"
+    },
+    {
+      "arquivo": "felix.jpg",
+      "bytes": 24523,
+      "sha256": "69bfb2e0323b1a1d1aa0104020bd42492ae3df5613c8a207f2d5011d489c379b",
+      "mime": "image/jpeg",
+      "uso": "Félix — porta lateral ELUS360 / página ELUS360"
+    }
+  ]
+}
