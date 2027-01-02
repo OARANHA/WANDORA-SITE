@@ -36,6 +36,9 @@ jobs:
       - name: Verify Wandora-ELUS360 separation
         run: node scripts/verify-separacao-wandora-elus360.mjs
 
+      - name: Verify reliable links and trust items
+        run: node scripts/verify-links-confiaveis.mjs
+
       - name: Typecheck
         run: bun run typecheck
 

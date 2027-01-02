@@ -50,7 +50,12 @@ O build usa `package.json` como fonte de dependências. O repositório pode rece
 
 A integração de IA existente usa `z-ai-web-dev-sdk`, herdado do ambiente de origem. As rotas têm fallback determinístico, então o site continua funcional sem esse serviço, mas essa integração deve ser substituída por um contrato/provider Wandora antes de ser tratada como dependência de produção.
 
-O número comercial de WhatsApp ainda está como placeholder em `src/lib/wandora/config.ts` e precisa ser configurado antes da publicação final.
+**Itens de confiança pendentes de dado real do responsável (sem placeholder no site):**
+
+- WhatsApp comercial: `WANDORA.whatsapp` em `src/lib/wandora/config.ts` está vazio; enquanto não houver número real confirmado, nenhum botão ou link de WhatsApp é exibido.
+- Boletim por e-mail: exibido como "Em breve", sem formulário nem coleta simulada.
+- Instagram, LinkedIn e YouTube: exibidos como "Em breve", sem links para perfis inexistentes.
+- Política de privacidade/LGPD: rascunho em `/privacidade` (noindex), pendente de revisão do responsável; faltam razão social/CNPJ, endereço, encarregado (DPO), canal do titular e prazos de retenção.
 
 ## Relação com `OARANHA/wandora`
 

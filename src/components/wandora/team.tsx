@@ -120,7 +120,7 @@ export function Team() {
                   <li key={s}>{s}</li>
                 ))}
               </ul>
-              <a className="emp-cta" href="#diagnostico">
+              <a className="emp-cta" href="/contratar">
                 Contratar a {e.name} →
               </a>
             </div>
@@ -146,7 +146,7 @@ export function Team() {
               <li>Desenhamos pro seu processo</li>
               <li>Se tem regra, vira funcionário</li>
             </ul>
-            <a className="emp-cta" href="#diagnostico">
+            <a className="emp-cta" href="/contratar">
               Descrever meu caso →
             </a>
           </div>

@@ -1,8 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight } from "lucide-react";
-
 export function Footer({
   home = true,
   product = "wandora",
@@ -10,8 +7,6 @@ export function Footer({
   home?: boolean;
   product?: "wandora" | "elus360";
 }) {
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
   const anchor = (hash: string) => (home ? hash : `/${hash}`);
 
   if (product === "elus360") {
@@ -70,6 +65,9 @@ export function Footer({
                 <li>
                   <a href="#contratar">Começar agora</a>
                 </li>
+                <li>
+                  <a href="/privacidade">LGPD e privacidade</a>
+                </li>
               </ul>
             </nav>
           </div>
@@ -99,32 +97,10 @@ export function Footer({
           </div>
 
           <div className="footer-news">
-            <label htmlFor="news-email">Boletim do futuro do trabalho</label>
-            <form
-              className="news-form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (email.trim()) setSent(true);
-              }}
-            >
-              <input
-                id="news-email"
-                type="email"
-                required
-                placeholder="seu@email.com.br"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={sent}
-              />
-              <button type="submit" disabled={sent}>
-                {sent ? "Inscrito ✓" : "Assinar"}
-              </button>
-            </form>
-            {sent && (
-              <p className="news-ok" role="status">
-                Valeu! Você entra na próxima turma do boletim.
-              </p>
-            )}
+            <p className="footer-news-label">Boletim do futuro do trabalho</p>
+            <p className="news-soon">
+              Em breve. Ainda não estamos coletando inscrições por e-mail.
+            </p>
           </div>
         </div>
 
@@ -157,28 +133,28 @@ export function Footer({
                 <a href={anchor("#faq")}>Dúvidas frequentes</a>
               </li>
               <li>
-                <a href={anchor("#faq")}>LGPD e privacidade</a>
+                <a href="/privacidade">LGPD e privacidade</a>
               </li>
               <li>
-                <a href={anchor("#captura")}>Falar com a Wandora</a>
+                <a href="/contratar">Falar com a Wandora</a>
               </li>
             </ul>
           </nav>
 
-          <nav className="footer-col" aria-label="Social">
-            <h4>Social</h4>
+          <nav className="footer-col" aria-label="Redes sociais">
+            <h4>Redes sociais</h4>
             <ul>
               <li>
-                <a href={anchor("#diagnostico")}>WhatsApp</a>
+                <span className="footer-soon">WhatsApp — em breve</span>
               </li>
               <li>
-                <a href={anchor("#topo")}>Instagram</a>
+                <span className="footer-soon">Instagram — em breve</span>
               </li>
               <li>
-                <a href={anchor("#topo")}>LinkedIn</a>
+                <span className="footer-soon">LinkedIn — em breve</span>
               </li>
               <li>
-                <a href={anchor("#topo")}>YouTube</a>
+                <span className="footer-soon">YouTube — em breve</span>
               </li>
             </ul>
           </nav>

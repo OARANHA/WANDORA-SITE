@@ -14,7 +14,8 @@
     "db:studio": "prisma studio",
     "verify:ana": "node scripts/verify-ana-porta-de-entrada.mjs",
     "verify:cursor": "node scripts/verify-cursor.mjs",
-    "verify:elus360": "node scripts/verify-separacao-wandora-elus360.mjs"
+    "verify:elus360": "node scripts/verify-separacao-wandora-elus360.mjs",
+    "verify:links": "node scripts/verify-links-confiaveis.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
