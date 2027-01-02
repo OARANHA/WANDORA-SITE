@@ -9,7 +9,13 @@ import { useId } from "react";
  * (variante azul/roxo, emblema infinito), com expressões idle/thinking/happy.
  */
 
-export type AssistantCharacterVariant = "felix" | "ana";
+export type AssistantCharacterVariant =
+  | "felix"
+  | "ana"
+  | "vega"
+  | "noe"
+  | "iris"
+  | "fenix";
 export type AssistantCharacterExpression = "idle" | "thinking" | "happy";
 
 export type AssistantCharacterPalette = {
@@ -91,6 +97,106 @@ export const ASSISTANT_CHARACTER_PALETTES: Readonly<
     markB: "#c0f000",
     markC: "#98c800",
   },
+  vega: {
+    brand: "wandora",
+    shell: "#f7f5f0",
+    shellShade: "#e3e0d9",
+    joint: "#1a1418",
+    visor: "#0c070a",
+    eyeTop: "#ffe0f0",
+    eyeMid: "#ff6cb8",
+    eyeBottom: "#d42f86",
+    brow: "#ff5cae",
+    cheek: "rgba(255,120,180,0.45)",
+    mouthTop: "#ffd1e8",
+    mouthBottom: "#e64ba0",
+    hairA: "#ff5cae",
+    hairB: "#d42f86",
+    ear: "#ff5cae",
+    earShade: "#c92a7f",
+    accent: "#ff6bb6",
+    accent2: "#e03b93",
+    emblem: "#140a10",
+    emblemRing: "#ff5cae",
+    markA: "#ff6bb6",
+    markB: "#e03b93",
+    markC: "#c0267a",
+  },
+  noe: {
+    brand: "wandora",
+    shell: "#f7f5f0",
+    shellShade: "#e3e0d9",
+    joint: "#10151c",
+    visor: "#06090e",
+    eyeTop: "#d6ecff",
+    eyeMid: "#4fb0ff",
+    eyeBottom: "#1b6fd8",
+    brow: "#35a2ff",
+    cheek: "rgba(80,170,255,0.45)",
+    mouthTop: "#cfe9ff",
+    mouthBottom: "#3f97f0",
+    hairA: "#35a2ff",
+    hairB: "#1b6fd8",
+    ear: "#35a2ff",
+    earShade: "#175bc0",
+    accent: "#4fb0ff",
+    accent2: "#1b6fd8",
+    emblem: "#080d14",
+    emblemRing: "#35a2ff",
+    markA: "#4fb0ff",
+    markB: "#1b6fd8",
+    markC: "#1453b0",
+  },
+  iris: {
+    brand: "wandora",
+    shell: "#f7f5f0",
+    shellShade: "#e3e0d9",
+    joint: "#16121c",
+    visor: "#09060e",
+    eyeTop: "#ece0ff",
+    eyeMid: "#b18cff",
+    eyeBottom: "#7445e0",
+    brow: "#a77bff",
+    cheek: "rgba(170,130,255,0.45)",
+    mouthTop: "#ead9ff",
+    mouthBottom: "#9a6bff",
+    hairA: "#a77bff",
+    hairB: "#7445e0",
+    ear: "#a77bff",
+    earShade: "#6437d4",
+    accent: "#b18cff",
+    accent2: "#7445e0",
+    emblem: "#0e0914",
+    emblemRing: "#a77bff",
+    markA: "#b18cff",
+    markB: "#7445e0",
+    markC: "#5c2fc4",
+  },
+  fenix: {
+    brand: "wandora",
+    shell: "#f7f5f0",
+    shellShade: "#e3e0d9",
+    joint: "#1c1410",
+    visor: "#0e0805",
+    eyeTop: "#ffe6c7",
+    eyeMid: "#ffa53d",
+    eyeBottom: "#e25700",
+    brow: "#ff7a2f",
+    cheek: "rgba(255,150,80,0.45)",
+    mouthTop: "#ffe0bf",
+    mouthBottom: "#ff8a3d",
+    hairA: "#ff7a2f",
+    hairB: "#e25700",
+    ear: "#ff7a2f",
+    earShade: "#cf4a00",
+    accent: "#ff9a45",
+    accent2: "#e25700",
+    emblem: "#150c06",
+    emblemRing: "#ff7a2f",
+    markA: "#ff9a45",
+    markB: "#e25700",
+    markC: "#c74400",
+  },
 };
 
 const OUTLINE = "#0a0a0c";
@@ -118,7 +224,15 @@ export function AssistantCharacter({
     title ??
     (variant === "felix"
       ? "Félix, assistente do escritório"
-      : "Ana, assistente comercial digital");
+      : variant === "ana"
+        ? "Ana, assistente comercial digital"
+        : variant === "vega"
+          ? "Vega, funcionária digital de vendas"
+          : variant === "noe"
+            ? "Noé, funcionário digital de operação"
+            : variant === "iris"
+              ? "Íris, funcionária digital de painel e dados"
+              : "Fênix, funcionário digital de resgate de conversas");
 
   if (variant === "ana") {
     return (

@@ -1,24 +1,38 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback, useRef, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import {
+  AssistantCharacter,
+  type AssistantCharacterVariant,
+} from "./AssistantCharacter";
+import { ANA_HIRE } from "@/lib/wandora/config";
 
 interface Employee {
+  id: string;
   name: string;
   role: string;
-  img: string;
-  badge?: string;
+  variant: AssistantCharacterVariant;
+  /** Cor própria do mascote (palco, selo e botão). */
+  accent: string;
+  glow: string;
+  badge: string;
   badgeHi?: boolean;
+  available: boolean;
   skills: string[];
 }
 
 const EMPLOYEES: Employee[] = [
   {
-    name: "Aurora",
+    id: "ana",
+    name: "Ana",
     role: "Atendimento 24/7",
-    img: "/wandora/emp-atendimento.webp",
+    variant: "ana",
+    accent: "#d9ff08",
+    glow: "rgba(217, 255, 8, 0.34)",
     badge: "Mais contratada",
     badgeHi: true,
+    available: true,
     skills: [
       "Responde toda mensagem na hora",
       "Fala com a voz da sua marca",
@@ -26,43 +40,63 @@ const EMPLOYEES: Employee[] = [
     ],
   },
   {
+    id: "vega",
     name: "Vega",
-    role: "SDR / Vendas",
-    img: "/wandora/emp-sdr.webp",
+    role: "Vendas",
+    variant: "vega",
+    accent: "#ff5cae",
+    glow: "rgba(255, 92, 174, 0.34)",
+    badge: "Em breve",
+    available: false,
     skills: [
-      "Qualifica leads com método",
-      "Agenda reunião na agenda certa",
-      "Follow-up sem deixar esfriar",
+      "Vai qualificar conversas de venda",
+      "Vai marcar reunião na agenda certa",
+      "Vai acompanhar sem deixar esfriar",
     ],
   },
   {
+    id: "noe",
     name: "Noé",
-    role: "Operação & Backoffice",
-    img: "/wandora/emp-operacao.webp",
+    role: "Rotina e operação",
+    variant: "noe",
+    accent: "#35a2ff",
+    glow: "rgba(53, 162, 255, 0.34)",
+    badge: "Em breve",
+    available: false,
     skills: [
-      "Move dados entre sistemas",
-      "Cobra, confirma e lembra",
-      "Sem erro e sem cansar",
+      "Vai mover dados entre sistemas",
+      "Vai cobrar, confirmar e lembrar",
+      "Vai trabalhar sem erro e sem cansar",
     ],
   },
   {
+    id: "iris",
     name: "Íris",
-    role: "Painel / Dados",
-    img: "/wandora/emp-painel.webp",
+    role: "Painel e dados",
+    variant: "iris",
+    accent: "#a77bff",
+    glow: "rgba(167, 123, 255, 0.34)",
+    badge: "Em breve",
+    available: false,
     skills: [
-      "Funil que se preenche sozinho",
-      "Relatórios prontos, sem digitar",
-      "Decisão com dado vivo",
+      "Vai montar o funil sozinho",
+      "Vai deixar relatórios prontos, sem digitar",
+      "Vai mostrar o dado vivo pra decidir",
     ],
   },
   {
+    id: "fenix",
     name: "Fênix",
-    role: "Resgate (já tentei bot)",
-    img: "/wandora/emp-resgate.webp",
+    role: "Resgate de conversas",
+    variant: "fenix",
+    accent: "#ff7a2f",
+    glow: "rgba(255, 122, 47, 0.34)",
+    badge: "Em breve",
+    available: false,
     skills: [
       "Pra quem já se frustrou com bot",
-      "Sai do script, resolve o caso",
-      "Aprende com cada conversa",
+      "Vai sair do script e resolver o caso",
+      "Vai aprender com cada conversa",
     ],
   },
 ];
@@ -105,52 +139,62 @@ export function Team() {
 
       <div className="team-scroll" ref={scrollRef} role="list">
         {EMPLOYEES.map((e) => (
-          <article className="emp-card" role="listitem" key={e.name}>
-            <div className="emp-img">
-              <img src={e.img} alt={`Funcionário digital ${e.name} — ${e.role}`} draggable={false} />
-              {e.badge && (
-                <span className={`emp-badge${e.badgeHi ? " hi" : ""}`}>{e.badge}</span>
-              )}
+          <article
+            className={`emp-card${e.available ? " featured" : " soon"}`}
+            role="listitem"
+            key={e.id}
+            data-testid={`team-card-${e.id}`}
+            style={
+              {
+                "--emp-accent": e.accent,
+                "--emp-glow": e.glow,
+              } as CSSProperties
+            }
+          >
+            <div className="emp-img emp-stage">
+              <AssistantCharacter
+                variant={e.variant}
+                expression="idle"
+                className="emp-mascot"
+                decorative
+              />
+              <span className={`emp-badge${e.badgeHi ? " hi" : ""}`}>
+                {e.badge}
+              </span>
             </div>
             <div className="emp-body">
               <span className="emp-role">{e.role}</span>
               <h3 className="emp-name">{e.name}</h3>
+              {e.available ? (
+                <span className="emp-price" data-testid="team-ana-price">
+                  {ANA_HIRE.priceLabel}
+                </span>
+              ) : null}
               <ul className="emp-list">
                 {e.skills.map((s) => (
                   <li key={s}>{s}</li>
                 ))}
               </ul>
-              <a className="emp-cta" href="#diagnostico">
-                Contratar a {e.name} →
-              </a>
+              {e.available ? (
+                <a className="emp-cta" href="/contratar">
+                  Contratar a Ana →
+                </a>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="emp-cta emp-cta-soon"
+                    disabled
+                    aria-disabled="true"
+                  >
+                    Em breve
+                  </button>
+                  <p className="emp-soon-note">Lançamento em breve</p>
+                </>
+              )}
             </div>
           </article>
         ))}
-
-        {/* card sob medida */}
-        <article className="emp-card custom" role="listitem">
-          <div className="emp-img" style={{ background: "var(--paper)" }}>
-            <img
-              src="/wandora/bento-abstract.webp"
-              alt=""
-              draggable={false}
-              style={{ opacity: 0.9 }}
-            />
-            <span className="emp-badge">Sob encomenda</span>
-          </div>
-          <div className="emp-body">
-            <span className="emp-role">Sob medida</span>
-            <h3 className="emp-name">O seu</h3>
-            <ul className="emp-list">
-              <li>Financeiro, logística, agendamento…</li>
-              <li>Desenhamos pro seu processo</li>
-              <li>Se tem regra, vira funcionário</li>
-            </ul>
-            <a className="emp-cta" href="#diagnostico">
-              Descrever meu caso →
-            </a>
-          </div>
-        </article>
       </div>
     </section>
   );

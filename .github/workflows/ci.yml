@@ -36,6 +36,9 @@ jobs:
       - name: Verify Wandora-ELUS360 separation
         run: node scripts/verify-separacao-wandora-elus360.mjs
 
+      - name: Verify team cards
+        run: node scripts/verify-team-cards.mjs
+
       - name: Typecheck
         run: bun run typecheck
 

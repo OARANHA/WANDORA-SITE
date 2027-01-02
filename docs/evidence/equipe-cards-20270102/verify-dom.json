@@ -1,0 +1,300 @@
+{
+  "desktop": {
+    "title": "A equipe pronta",
+    "kicker": "Contratações disponíveis",
+    "cards": [
+      {
+        "testid": "team-card-ana",
+        "name": "Ana",
+        "role": "Atendimento 24/7",
+        "badge": "Mais contratada",
+        "price": "R$ 297/mês",
+        "ctaText": "Contratar a Ana →",
+        "ctaTag": "a",
+        "ctaHref": "/contratar",
+        "ctaDisabled": null,
+        "ctaAriaDisabled": null,
+        "soonNote": null,
+        "mascotTag": "img",
+        "mascotSrc": "/wandora/ana_logo.png",
+        "mascotTestid": "assistant-character-ana",
+        "mascotNatural": {
+          "w": 764,
+          "h": 955,
+          "complete": true
+        },
+        "accent": "#d9ff08",
+        "glow": "rgba(217, 255, 8, 0.34)",
+        "rect": {
+          "x": 140,
+          "y": 2390,
+          "w": 300,
+          "h": 609
+        }
+      },
+      {
+        "testid": "team-card-vega",
+        "name": "Vega",
+        "role": "Vendas",
+        "badge": "Em breve",
+        "price": null,
+        "ctaText": "Em breve",
+        "ctaTag": "button",
+        "ctaHref": null,
+        "ctaDisabled": true,
+        "ctaAriaDisabled": "true",
+        "soonNote": "Lançamento em breve",
+        "mascotTag": "svg",
+        "mascotSrc": null,
+        "mascotTestid": "assistant-character-vega",
+        "mascotNatural": null,
+        "accent": "#ff5cae",
+        "glow": "rgba(255, 92, 174, 0.34)",
+        "rect": {
+          "x": 460,
+          "y": 2390,
+          "w": 300,
+          "h": 609
+        }
+      },
+      {
+        "testid": "team-card-noe",
+        "name": "Noé",
+        "role": "Rotina e operação",
+        "badge": "Em breve",
+        "price": null,
+        "ctaText": "Em breve",
+        "ctaTag": "button",
+        "ctaHref": null,
+        "ctaDisabled": true,
+        "ctaAriaDisabled": "true",
+        "soonNote": "Lançamento em breve",
+        "mascotTag": "svg",
+        "mascotSrc": null,
+        "mascotTestid": "assistant-character-noe",
+        "mascotNatural": null,
+        "accent": "#35a2ff",
+        "glow": "rgba(53, 162, 255, 0.34)",
+        "rect": {
+          "x": 780,
+          "y": 2390,
+          "w": 300,
+          "h": 609
+        }
+      },
+      {
+        "testid": "team-card-iris",
+        "name": "Íris",
+        "role": "Painel e dados",
+        "badge": "Em breve",
+        "price": null,
+        "ctaText": "Em breve",
+        "ctaTag": "button",
+        "ctaHref": null,
+        "ctaDisabled": true,
+        "ctaAriaDisabled": "true",
+        "soonNote": "Lançamento em breve",
+        "mascotTag": "svg",
+        "mascotSrc": null,
+        "mascotTestid": "assistant-character-iris",
+        "mascotNatural": null,
+        "accent": "#a77bff",
+        "glow": "rgba(167, 123, 255, 0.34)",
+        "rect": {
+          "x": 1100,
+          "y": 2390,
+          "w": 300,
+          "h": 609
+        }
+      },
+      {
+        "testid": "team-card-fenix",
+        "name": "Fênix",
+        "role": "Resgate de conversas",
+        "badge": "Em breve",
+        "price": null,
+        "ctaText": "Em breve",
+        "ctaTag": "button",
+        "ctaHref": null,
+        "ctaDisabled": true,
+        "ctaAriaDisabled": "true",
+        "soonNote": "Lançamento em breve",
+        "mascotTag": "svg",
+        "mascotSrc": null,
+        "mascotTestid": "assistant-character-fenix",
+        "mascotNatural": null,
+        "accent": "#ff7a2f",
+        "glow": "rgba(255, 122, 47, 0.34)",
+        "rect": {
+          "x": 1420,
+          "y": 2390,
+          "w": 300,
+          "h": 609
+        }
+      }
+    ],
+    "cardCount": 5,
+    "hasSobMedida": false,
+    "pageOverflowX": false,
+    "pageScrollWidth": 1440,
+    "innerWidth": 1440,
+    "teamScrollWidth": 1588,
+    "teamClientWidth": 1160,
+    "anaClick": {
+      "url": "http://127.0.0.1:3123/contratar",
+      "title": "Wandora — Seu próximo parceiro de equipe",
+      "hasAnaImg": 1,
+      "hasPrice": true
+    },
+    "bad": [],
+    "errs": [
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "mobile": {
+    "title": "A equipe pronta",
+    "kicker": "Contratações disponíveis",
+    "cards": [
+      {
+        "testid": "team-card-ana",
+        "name": "Ana",
+        "role": "Atendimento 24/7",
+        "badge": "Mais contratada",
+        "price": "R$ 297/mês",
+        "ctaText": "Contratar a Ana →",
+        "ctaTag": "a",
+        "ctaHref": "/contratar",
+        "ctaDisabled": null,
+        "ctaAriaDisabled": null,
+        "soonNote": null,
+        "mascotTag": "img",
+        "mascotSrc": "/wandora/ana_logo.png",
+        "mascotTestid": "assistant-character-ana",
+        "mascotNatural": {
+          "w": 764,
+          "h": 955,
+          "complete": true
+        },
+        "accent": "#d9ff08",
+        "glow": "rgba(217, 255, 8, 0.34)",
+        "rect": {
+          "x": 20,
+          "y": 4006,
+          "w": 300,
+          "h": 609
+        }
+      },
+      {
+        "testid": "team-card-vega",
+        "name": "Vega",
+        "role": "Vendas",
+        "badge": "Em breve",
+        "price": null,
+        "ctaText": "Em breve",
+        "ctaTag": "button",
+        "ctaHref": null,
+        "ctaDisabled": true,
+        "ctaAriaDisabled": "true",
+        "soonNote": "Lançamento em breve",
+        "mascotTag": "svg",
+        "mascotSrc": null,
+        "mascotTestid": "assistant-character-vega",
+        "mascotNatural": null,
+        "accent": "#ff5cae",
+        "glow": "rgba(255, 92, 174, 0.34)",
+        "rect": {
+          "x": 340,
+          "y": 4006,
+          "w": 300,
+          "h": 609
+        }
+      },
+      {
+        "testid": "team-card-noe",
+        "name": "Noé",
+        "role": "Rotina e operação",
+        "badge": "Em breve",
+        "price": null,
+        "ctaText": "Em breve",
+        "ctaTag": "button",
+        "ctaHref": null,
+        "ctaDisabled": true,
+        "ctaAriaDisabled": "true",
+        "soonNote": "Lançamento em breve",
+        "mascotTag": "svg",
+        "mascotSrc": null,
+        "mascotTestid": "assistant-character-noe",
+        "mascotNatural": null,
+        "accent": "#35a2ff",
+        "glow": "rgba(53, 162, 255, 0.34)",
+        "rect": {
+          "x": 660,
+          "y": 4006,
+          "w": 300,
+          "h": 609
+        }
+      },
+      {
+        "testid": "team-card-iris",
+        "name": "Íris",
+        "role": "Painel e dados",
+        "badge": "Em breve",
+        "price": null,
+        "ctaText": "Em breve",
+        "ctaTag": "button",
+        "ctaHref": null,
+        "ctaDisabled": true,
+        "ctaAriaDisabled": "true",
+        "soonNote": "Lançamento em breve",
+        "mascotTag": "svg",
+        "mascotSrc": null,
+        "mascotTestid": "assistant-character-iris",
+        "mascotNatural": null,
+        "accent": "#a77bff",
+        "glow": "rgba(167, 123, 255, 0.34)",
+        "rect": {
+          "x": 980,
+          "y": 4006,
+          "w": 300,
+          "h": 609
+        }
+      },
+      {
+        "testid": "team-card-fenix",
+        "name": "Fênix",
+        "role": "Resgate de conversas",
+        "badge": "Em breve",
+        "price": null,
+        "ctaText": "Em breve",
+        "ctaTag": "button",
+        "ctaHref": null,
+        "ctaDisabled": true,
+        "ctaAriaDisabled": "true",
+        "soonNote": "Lançamento em breve",
+        "mascotTag": "svg",
+        "mascotSrc": null,
+        "mascotTestid": "assistant-character-fenix",
+        "mascotNatural": null,
+        "accent": "#ff7a2f",
+        "glow": "rgba(255, 122, 47, 0.34)",
+        "rect": {
+          "x": 1300,
+          "y": 4006,
+          "w": 300,
+          "h": 609
+        }
+      }
+    ],
+    "cardCount": 5,
+    "hasSobMedida": false,
+    "pageOverflowX": false,
+    "pageScrollWidth": 390,
+    "innerWidth": 390,
+    "teamScrollWidth": 1588,
+    "teamClientWidth": 350,
+    "soonDisabled": true,
+    "soonKeepsUrl": true,
+    "bad": [],
+    "errs": []
+  }
+}

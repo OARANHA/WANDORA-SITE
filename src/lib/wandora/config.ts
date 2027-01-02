@@ -15,8 +15,8 @@ export const WANDORA = {
   // Formato internacional sem "+" nem espaços: 55 + DDD + número
   whatsapp: "5511999999999",
 
-  // Nome do funcionário digital de vendas da Wandora (atende o WhatsApp)
-  assistantName: "Aurora",
+  // Nome da assistente digital da Wandora (atende o WhatsApp)
+  assistantName: "Ana",
 } as const;
 
 // URL base das APIs (rota única do site: /)
