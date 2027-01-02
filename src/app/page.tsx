@@ -7,7 +7,6 @@ import { Marquee } from "@/components/wandora/marquee";
 import { Thesis } from "@/components/wandora/thesis";
 import { Team } from "@/components/wandora/team";
 import { Pricing } from "@/components/wandora/pricing";
-import { Cursor } from "@/components/wandora/cursor";
 import {
   ScreenOpening,
   type Stats,
@@ -107,7 +106,6 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
       <div className="noise-overlay" aria-hidden="true" />
-      <Cursor />
       <Nav />
 
       <main className="flex-1" style={{ marginTop: "16px" }}>
