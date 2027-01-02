@@ -76,3 +76,7 @@ Production uses GitHub as the image builder and Portainer as the deploy controll
 The `.github/workflows/container.yml` workflow builds the site on pull requests and publishes both `sha-<commit>` and `main` tags to `ghcr.io/oaranha/wandora-site` after a push to `main`.
 
 The Compose file still retains `build.context` for local development, but the default runtime image is the published `ghcr.io/oaranha/wandora-site:main`. This is intentional: Portainer's "Pull and redeploy" must deploy source-code changes even when `compose.yaml` itself did not change.
+
+## Página própria do ELUS360
+
+A rota pública `/elus360` vende o sistema de atendimento (CRM + WhatsApp) com o Félix azul-roxo, preço **R$ 219/mês** visível e CTA para o Payment Link próprio do ELUS360 (`CHECKOUT.elus360`). A Wandora mantém a Ana como oferta principal (`R$ 297/mês`, `/contratar`) e apresenta o ELUS360 apenas como porta lateral leve. O convite para conhecer a Ana fica no rodapé da página do ELUS360. Detalhes e evidências em `docs/separacao-wandora-elus360.md`.

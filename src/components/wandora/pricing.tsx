@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { CHECKOUT } from "@/lib/wandora/config";
 
 interface Plan {
   name: string;
@@ -27,28 +26,13 @@ const PLANS: Plan[] = [
     featured: true,
     features: [
       "Um funcionário digital trabalhando pela sua empresa",
-      "ELUS360 incluso: CRM e atendimento no WhatsApp com IA",
+      "Sistema de atendimento e CRM inclusos: WhatsApp com IA",
       "Painel do dono: acompanhe a evolução e aprove o trabalho",
       "Autonomia com limites — o que importa sobe pra você aprovar",
       "Aprende a sua operação e melhora com o tempo",
     ],
     cta: "Quero contratar a Ana",
     href: "/contratar",
-  },
-  {
-    name: "ELUS360",
-    role: "Só a ferramenta · porta de entrada",
-    price: "R$ 219",
-    period: "/mês",
-    annual: "ou R$ 2.190/ano — 2 meses grátis",
-    features: [
-      "CRM com atendimento no WhatsApp com IA incluída",
-      "Assistente atendendo, vendo preço e produto",
-      "Você opera a ferramenta — sem funcionário digital",
-      "Upgrade pro funcionário depois por +R$ 78/mês",
-    ],
-    cta: "Começar pelo ELUS360",
-    href: CHECKOUT.elus360 || "#diagnostico",
   },
 ];
 
@@ -61,10 +45,10 @@ export function Pricing() {
       </h2>
       <p className="sec-sub">
         Um salário só, sem duas assinaturas: o funcionário digital já vem com
-        o ELUS360 incluso. Quer só a ferramenta? Ela também se vende sozinha.
+        o sistema de atendimento e CRM incluso.
       </p>
 
-      <div className="pricing-grid">
+      <div className="pricing-single">
         {PLANS.map((p) => (
           <article
             className={`price-card${p.featured ? " featured" : ""}`}
@@ -80,7 +64,7 @@ export function Pricing() {
             <p className="price-annual">{p.annual}</p>
             <ul className="emp-list price-list">
               {p.features.map((f) => (
-<li key={f}>{f}</li>
+                <li key={f}>{f}</li>
               ))}
             </ul>
             <a
@@ -92,6 +76,15 @@ export function Pricing() {
             </a>
           </article>
         ))}
+
+        <aside className="price-side-door" data-testid="elus360-side-door">
+          <span className="price-side-kicker">Porta lateral</span>
+          <p>Precisa só do sistema de atendimento?</p>
+          <a href="/elus360">
+            Conheça o ELUS360
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </aside>
       </div>
 
       <p className="price-note">

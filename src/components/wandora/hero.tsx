@@ -12,24 +12,22 @@ export function Hero({
       <div className="hero-grid">
         <div className="hero-copy">
           <span className="hero-sticker" aria-hidden="true">
-            ★ Funcionários Digitais · Sem CLT
+            ★ Funcionários Digitais com IA
           </span>
 
           <h1 className="hero-display">
-            <span className="line glitch">Seu próximo</span>
-            <span className="line glitch outline-word">funcionário</span>
+            <span className="line glitch">Seu próximo</span>{" "}
+            <span className="line glitch outline-word">parceiro</span>{" "}
             <span className="line glitch">
-              não tem{" "}
-              <span className="cpf-box">CPF</span>
-              <span className="cpf-dot">.</span>
+              de equipe<span className="hero-dot">.</span>
             </span>
           </h1>
 
           <p className="hero-lede">
-            A Wandora é a <span className="mark">camada operacional</span> da
+            A Wandora é a <span className="mark">parceira de equipe</span> da
             sua empresa: contrate, treine, gerencie e avalie funcionários
             digitais lado a lado com o seu time humano.{" "}
-            <strong>Uma equipe só, um painel só, zero jargão.</strong>
+            <strong>Uma equipe só, um painel só, sem complicação.</strong>
           </p>
 
           <div className="hero-ctas">

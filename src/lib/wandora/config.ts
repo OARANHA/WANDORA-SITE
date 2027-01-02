@@ -5,6 +5,7 @@
 
 export const WANDORA = {
   name: "Wandora",
+  slogan: "Seu próximo parceiro de equipe",
   tagline: "Funcionários Digitais com IA",
   description:
     "A Wandora cria Funcionários Digitais com Inteligência Artificial: agentes que atendem, vendem, qualificam e operam processos de ponta a ponta — 24 horas por dia.",
@@ -45,4 +46,15 @@ export const ANA_HIRE = {
   billingCycle: "monthly",
   intakePath: "/api/wandora/contratar",
   humanPath: "/api/wandora/falar-com-gente",
+} as const;
+
+// Página própria do ELUS360: sistema de atendimento (CRM + WhatsApp) com
+// Félix azul-roxo e caminho de contratação separado do da Ana.
+export const ELUS360_HIRE = {
+  planName: "ELUS360",
+  priceLabel: "R$ 219/mês",
+  amountCents: 21900,
+  currency: "brl",
+  billingCycle: "monthly",
+  checkoutUrl: CHECKOUT.elus360,
 } as const;
