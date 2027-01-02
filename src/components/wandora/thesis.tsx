@@ -38,7 +38,7 @@ export function Thesis() {
               <li>
                 <span className="tp-ava tp-ava-bot" aria-hidden="true">FD</span>
                 <div className="tp-who">
-                  <b>Aurora</b>
+                  <b>Ana</b>
                   <span>Atendimento · digital</span>
                 </div>
                 <span className="tp-status">
@@ -74,7 +74,7 @@ export function Thesis() {
               <div className="tp-approval-head">
                 <span className="tp-approval-tag">Aprovação</span>
                 <span>
-                  Aurora pediu: <b>desconto 12% · pedido #1284</b>
+                  Ana pediu: <b>desconto 12% · pedido #1284</b>
                 </span>
               </div>
               <div className="tp-actions">

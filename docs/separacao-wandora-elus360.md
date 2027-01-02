@@ -8,11 +8,11 @@
 ## Desenho entregue
 
 - **Wandora vende a Ana (gente):** hero com o slogan aprovado **"Seu próximo parceiro de equipe"** (o antigo "não tem CPF" saiu), plano único Funcionário Digital **R$ 297/mês** e CTA "Quero contratar a Ana" para `/contratar`.
-- **Porta lateral leve do ELUS360:** a seção de planos da Wandora mantém a Ana em destaque e mostra apenas um convite discreto — *"Precisa só do sistema de atendimento? Conheça o ELUS360"* — apontando para `/elus360`.
+- **Porta lateral leve do ELUS360:** a seção de planos da Wandora mantém a Ana em destaque e mostra apenas um convite discreto — *"Precisa só do sistema de atendimento? Conheça o ELUS360"* — apontando para `/elus360`, com o Félix oficial (`/wandora/team/felix.webp`) ao lado.
 - **Página própria do ELUS360 (`/elus360`):** Félix azul-roxo na paleta oficial (`#008ffe`, `#a532fb`, `#00e8f8`, `#d13dff`, emblema infinito), balão de fala, preço **R$ 219/mês** visível no hero, no chip do Félix e no plano, e caminho de contratação próprio pelo Payment Link de teste do ELUS360 (`CHECKOUT.elus360`), sem passar por `/contratar`.
 - **Convite leve à Ana:** rodapé da página do ELUS360 traz *"Também quer alguém cuidando do atendimento por você? Conheça a Ana"* apontando para `/contratar`, com destaque discreto em verde-lima.
 - **Linguagem de dono leigo:** sem jargão técnico na página do ELUS360; o verificador bloqueia termos internos (`webhook`, `metadata`, `client_reference_id`, `provisioning`, `Paperclip`, `Stripe`, `API`, `SaaS`, `omnichannel`).
-- **Identidade oficial:** o Félix usa o mesmo componente `AssistantCharacter` (planta única do ADR 0472 rev. 2) e o mesmo emblema infinito; nenhum robô ou imagem nova foi criado.
+- **Identidade oficial:** o Félix usa o mesmo componente `AssistantCharacter` com a arte oficial local `/wandora/team/felix.webp` (recorte da arte oficial aprovada pelo Aranha em 2027-01-02); a porta lateral e a página `/elus360` usam a mesma arte.
 
 ## Arquivos
 

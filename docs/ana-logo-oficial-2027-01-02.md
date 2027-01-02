@@ -5,8 +5,9 @@ A pedido do Aranha, a Ana no site passou a usar a arte oficial fornecida (`ana_l
 ## O que mudou
 
 - Asset local: `public/wandora/ana_logo.png` (sem dependência externa).
-- `src/components/wandora/AssistantCharacter.tsx`: a variante `ana` renderiza `<img src="/wandora/ana_logo.png">` com `alt`/título acessível, `data-testid="assistant-character-ana"` e `data-expression` preservado; a variante `felix` mantém o SVG oficial (paletas ADR 0472 rev. 2).
-- `scripts/verify-ana-porta-de-entrada.mjs`: identidade agora exige o asset local oficial da Ana, referência `/wandora/ana_logo.png` e ausência de imagem externa; Félix continua com um único SVG e paletas oficiais.
+- `src/components/wandora/AssistantCharacter.tsx`: a variante `ana` renderiza `<img src="/wandora/ana_logo.png">` com `alt`/título acessível, `data-testid="assistant-character-ana"` e `data-expression` preservado.
+- Atualização 2027-01-02 (artes oficiais da família): Félix, Vega, Noé, Íris e Fênix também passaram a usar artes oficiais locais (`public/wandora/team/*.webp`), sem SVG placeholder; ver `docs/equipe-cards-2027-01-02.md`.
+- `scripts/verify-ana-porta-de-entrada.mjs`: identidade exige os assets oficiais locais (Ana, Félix e demais) e ausência de imagem externa.
 - `docs/ana-porta-de-entrada-v1.md`: nota da arte oficial atualizada.
 
 ## Onde a Ana aparece

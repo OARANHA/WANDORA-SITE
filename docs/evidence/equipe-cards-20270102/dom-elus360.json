@@ -1,0 +1,14 @@
+{
+  "title": "ELUS360 — Sistema de atendimento no WhatsApp com CRM",
+  "mascot": {
+    "src": "/wandora/team/felix.webp",
+    "alt": "Félix, assistente do ELUS360",
+    "naturalWidth": 297,
+    "naturalHeight": 363,
+    "complete": true
+  },
+  "bad": [],
+  "errs": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

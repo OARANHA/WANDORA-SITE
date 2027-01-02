@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { AssistantCharacter } from "./AssistantCharacter";
 
 interface Plan {
   name: string;
@@ -26,7 +27,7 @@ const PLANS: Plan[] = [
     featured: true,
     features: [
       "Um funcionário digital trabalhando pela sua empresa",
-      "Sistema de atendimento e CRM inclusos: WhatsApp com IA",
+      "Atendimento no WhatsApp com IA já incluso",
       "Painel do dono: acompanhe a evolução e aprove o trabalho",
       "Autonomia com limites — o que importa sobe pra você aprovar",
       "Aprende a sua operação e melhora com o tempo",
@@ -44,8 +45,8 @@ export function Pricing() {
         Quanto custa <span className="glitch">contratar</span>
       </h2>
       <p className="sec-sub">
-        Um salário só, sem duas assinaturas: o funcionário digital já vem com
-        o sistema de atendimento e CRM incluso.
+        Um salário só, sem duas assinaturas: o atendimento no WhatsApp com IA
+        já vem junto do funcionário digital.
       </p>
 
       <div className="pricing-single">
@@ -78,12 +79,20 @@ export function Pricing() {
         ))}
 
         <aside className="price-side-door" data-testid="elus360-side-door">
-          <span className="price-side-kicker">Porta lateral</span>
-          <p>Precisa só do sistema de atendimento?</p>
-          <a href="/elus360">
-            Conheça o ELUS360
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <AssistantCharacter
+            variant="felix"
+            expression="happy"
+            className="price-side-mascot"
+            title="Félix, assistente do ELUS360"
+          />
+          <div className="price-side-copy">
+            <span className="price-side-kicker">Porta lateral</span>
+            <p>Precisa só do sistema de atendimento?</p>
+            <a href="/elus360">
+              Conheça o ELUS360
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
         </aside>
       </div>
 

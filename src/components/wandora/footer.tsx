@@ -144,9 +144,6 @@ export function Footer({
               <li>
                 <a href={anchor("#como-funciona")}>Como funciona</a>
               </li>
-              <li>
-                <a href="/elus360">Conheça o ELUS360</a>
-              </li>
             </ul>
           </nav>
 

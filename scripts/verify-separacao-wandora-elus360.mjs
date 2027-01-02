@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
@@ -34,10 +34,8 @@ check(footer.includes("Seu próximo parceiro de equipe"), "rodapé da Wandora de
 
 // 2) Página separada do ELUS360 com Félix azul-roxo, preço visível e caminho próprio.
 check(elusPage.includes('AssistantCharacter') && elusPage.includes('variant="felix"'), "página do ELUS360 deve usar o Félix oficial");
-check(character.includes('brand: "elus"'), "variante felix deve manter a marca oficial do escritório");
-for (const color of ["#008ffe", "#a532fb", "#00e8f8", "#d13dff"]) {
-  check(character.includes(color), `paleta oficial do Félix sem a cor ${color}`);
-}
+check(character.includes('src: "/wandora/team/felix.webp"'), "variante felix deve usar a arte oficial /wandora/team/felix.webp");
+check(existsSync(resolve(root, "public/wandora/team/felix.webp")), "asset oficial do Félix ausente em public/wandora/team/felix.webp");
 check(config.includes('priceLabel: "R$ 219/mês"'), "preço do ELUS360 deve ser R$ 219/mês");
 check(config.includes("amountCents: 21900"), "valor em centavos do ELUS360 deve ser 21900");
 check(config.includes("checkoutUrl: CHECKOUT.elus360"), "ELUS360 deve ter checkout próprio configurado");
@@ -67,6 +65,12 @@ check(pricing.includes("Precisa só do sistema de atendimento?"), "anúncio leve
 check(pricing.includes("Conheça o ELUS360"), "convite para conhecer o ELUS360 ausente na Wandora");
 check(pricing.includes('href="/elus360"'), "porta lateral deve apontar para /elus360");
 check(pricing.includes('data-testid="elus360-side-door"'), "marcador da porta lateral ausente");
+check(pricing.includes("AssistantCharacter") && pricing.includes('variant="felix"') && pricing.includes("price-side-mascot"), "porta lateral deve exibir a arte oficial do Félix");
+check(css.includes(".price-side-mascot"), "estilo do Félix na porta lateral ausente");
+check(!/CRM/i.test(pricing), "Wandora não deve anunciar CRM incluso no plano");
+const footerWandora = footer.slice(footer.indexOf('<footer className="footer">'));
+check(!/ELUS360/i.test(footerWandora), "Wandora não deve nomear o ELUS360 fora da porta lateral");
+check(!footerWandora.includes("/elus360"), "rodapé da Wandora não deve linkar /elus360 fora da porta lateral");
 check(pricing.includes('cta: "Quero contratar a Ana"') && pricing.includes('href: "/contratar"'), "plano da Ana deve continuar sendo a oferta principal");
 check(!pricing.includes("CHECKOUT.elus360"), "Wandora não deve vender ELUS360 direto no checkout");
 check(!pricing.includes("CHECKOUT.funcionario"), "plano da Ana não pode cair no Payment Link estático");
