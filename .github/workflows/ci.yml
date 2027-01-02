@@ -30,6 +30,9 @@ jobs:
       - name: Verify Ana entry journey
         run: node scripts/verify-ana-porta-de-entrada.mjs
 
+      - name: Verify Wandora cursor
+        run: node scripts/verify-cursor.mjs
+
       - name: Typecheck
         run: bun run typecheck
 

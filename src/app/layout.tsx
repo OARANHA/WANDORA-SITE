@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Dela_Gothic_One, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Cursor } from "@/components/wandora/cursor";
 
 const dela = Dela_Gothic_One({
   variable: "--font-dela",
@@ -92,6 +93,7 @@ export default function RootLayout({
         className={`${dela.variable} ${grotesk.variable} ${mono.variable} antialiased`}
       >
         {children}
+        <Cursor />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
