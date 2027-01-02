@@ -73,3 +73,36 @@ model ProductInterest {
   consentContact    Boolean  @default(false)
   status            String   @default("novo")
 }
+
+// Cadastro guiado da Ana (porta de entrada): a empresa é criada no backend
+// auditado e o link de pagamento (modo teste) fica amarrado a ela.
+model HireRequest {
+  id              String   @id @default(uuid())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  requestKey      String   @unique
+  name            String
+  companyName     String
+  email           String
+  status          String   @default("pendente") // pendente | pronto | erro
+  companyId       String?
+  paymentLinkId   String?
+  paymentLinkUrl  String?
+  amountCents     Int?
+  currency        String?
+  billingCycle    String?
+  testMode        Boolean  @default(true)
+  errorCode       String?
+}
+
+// Caminho menor "quero falar com gente antes".
+model HumanContact {
+  id             String   @id @default(uuid())
+  createdAt      DateTime @default(now())
+  name           String
+  companyName    String
+  email          String
+  message        String?
+  consentContact Boolean  @default(false)
+  status         String   @default("novo")
+}

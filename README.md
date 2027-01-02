@@ -57,6 +57,16 @@ O número comercial de WhatsApp ainda está como placeholder em `src/lib/wandora
 Este repositório é o site público/marketing. O repositório principal continua sendo a autoridade de produto, arquitetura e infraestrutura compartilhada. A integração futura deve ocorrer por contratos explícitos, sem copiar o domínio do Core para dentro do site.
 
 
+## Porta de entrada da Ana
+
+A rota pública `/contratar` entrega a jornada guiada pela Ana (nome, empresa e e-mail, uma pergunta por vez), com preço **R$ 297/mês** visível antes do cartão e caminho menor **Quero falar com gente antes**. As respostas criam a empresa no Platform Admin (intake interno auditado) e geram o link de pagamento em modo teste já amarrado à empresa. Configuração server-side:
+
+- `WANDORA_HIRE_INTAKE_URL`: URL interna exata `.../internal/v1/platform/intake/elus360-hire` (HTTPS, ou HTTP apenas em host privado).
+- `WANDORA_HIRE_INTAKE_TOKEN_FILE` (recomendado, arquivo absoluto 0600) ou `WANDORA_HIRE_INTAKE_TOKEN`: token de serviço do intake; nunca usar `NEXT_PUBLIC_*`.
+- `compose.intake.yaml` (opcional, sem deploy nesta fatia): conecta o site à rede privada `wandora-hire` e monta o token read-only.
+
+Sem banco ou backend configurado, o cadastro falha fechado com mensagem amigável e nenhum link é inventado. Ver `docs/ana-porta-de-entrada-v1.md`.
+
 ## Production image flow
 
 Production uses GitHub as the image builder and Portainer as the deploy controller:

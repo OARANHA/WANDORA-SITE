@@ -1,0 +1,179 @@
+{
+  "captured_at": "2027-01-02",
+  "repo": "OARANHA/WANDORA-SITE",
+  "base_sha": "22c1124c7c",
+  "stacked_backend_pr": "https://github.com/OARANHA/wandora/pull/491",
+  "local_only": true,
+  "commands": {
+    "verify_ana": "node scripts/verify-ana-porta-de-entrada.mjs -> ANA_PORTA_DE_ENTRADA_GREEN",
+    "typecheck": "npm run typecheck -> exit 0",
+    "lint": "npm run lint -> exit 0",
+    "build": "npm run build -> exit 0",
+    "e2e": "Next local + Platform Admin local (PR #491) + Paperclip/Stripe simulados -> jornada completa sem erros de console"
+  },
+  "journey": {
+    "homeCta": "Quero contratar a Ana",
+    "homeCtaHref": "/contratar",
+    "intro": {
+      "expression": "happy",
+      "bubble": "Oi! Eu sou a Ana. Vou te fazer três perguntas rápidas, uma por vez, e já deixo seu link de pagamento pronto. Pode ser?",
+      "priceChip": "Plano da Ana R$ 297/mês"
+    },
+    "questionName": {
+      "expression": "happy",
+      "bubble": "Primeiro: como você se chama?",
+      "question": "COMO VOCÊ SE CHAMA?"
+    },
+    "questionCompany": {
+      "expression": "thinking",
+      "bubble": "Prazer, Maria! Agora me conta: qual é o nome da sua empresa?",
+      "question": "QUAL É O NOME DA SUA EMPRESA?"
+    },
+    "questionEmail": {
+      "expression": "thinking",
+      "bubble": "Quase lá! Qual é o seu melhor e-mail?",
+      "question": "QUAL É O SEU MELHOR E-MAIL?"
+    },
+    "done": {
+      "expression": "happy",
+      "bubble": "Prontinho, Maria! Sua empresa já está cadastrada e o link de pagamento está pronto. O plano é R$ 297/mês.",
+      "cardText": "TUDO PRONTO PRONTO, MARIA! PLANO ESCOLHIDO FUNCIONÁRIO DIGITAL R$ 297/mês Um funcionário digital trabalhando pela sua empresa Painel do dono para acompanhar e aprovar Cancele quando quiser Empresa cadastrada: Padaria Aurora Ir para o pagamento seguro Pagamento em ambiente de teste — nenhuma cobrança real será feita. O valor de R$ 297/mês aparece antes de você digitar os dados do cartão.",
+      "paymentHref": "https://buy.stripe.com/test_ana_e2e_link?client_reference_id=11111111-1111-4111-8111-111111111111",
+      "testModeNote": "Pagamento em ambiente de teste — nenhuma cobrança real será feita."
+    },
+    "human": {
+      "message": "Recebemos! Uma pessoa da Wandora vai falar com você."
+    },
+    "consoleErrors": []
+  },
+  "backend_calls": [
+    {
+      "kind": "stripe-price",
+      "body": null,
+      "price": null,
+      "has_company_metadata": null,
+      "has_product_metadata": null
+    },
+    {
+      "kind": "paperclip-company-create",
+      "body": {
+        "name": "Padaria Aurora"
+      },
+      "price": null,
+      "has_company_metadata": null,
+      "has_product_metadata": null
+    },
+    {
+      "kind": "paperclip-company-get",
+      "body": null,
+      "price": null,
+      "has_company_metadata": null,
+      "has_product_metadata": null
+    },
+    {
+      "kind": "stripe-price",
+      "body": null,
+      "price": null,
+      "has_company_metadata": null,
+      "has_product_metadata": null
+    },
+    {
+      "kind": "stripe-payment-link",
+      "body": null,
+      "price": "price_funcionario297",
+      "has_company_metadata": true,
+      "has_product_metadata": true
+    }
+  ],
+  "audit": [
+    {
+      "id": "3bbdfb93-c02f-4d8e-ad9e-65c7d2bf88aa",
+      "at": "2027-01-02T04:07:02.397Z",
+      "actor": {
+        "subject": "wandora-site-intake",
+        "email": "site-intake@wandora.local"
+      },
+      "action": "company.hire.elus360",
+      "target": {
+        "type": "company",
+        "id": "11111111-1111-4111-8111-111111111111"
+      },
+      "summary": "Criar empresa pelo cadastro guiado da Ana (Stripe modo teste)",
+      "before": null,
+      "after": {
+        "companyId": "11111111-1111-4111-8111-111111111111",
+        "plan": "funcionario",
+        "testMode": true
+      },
+      "result": "ok",
+      "error": null
+    },
+    {
+      "id": "24dce0dc-19d4-4921-9a75-8c5479734c75",
+      "at": "2027-01-02T04:07:02.410Z",
+      "actor": {
+        "subject": "wandora-site-intake",
+        "email": "site-intake@wandora.local"
+      },
+      "action": "company.payment-link.elus360",
+      "target": {
+        "type": "company",
+        "id": "11111111-1111-4111-8111-111111111111"
+      },
+      "summary": "Gerar link de pagamento ELUS360 (Stripe modo teste)",
+      "before": {
+        "status": "active"
+      },
+      "after": {
+        "paymentLinkId": "plink_test_ana_e2e_1",
+        "priceId": "price_funcionario297",
+        "productName": "Funcionário Digital",
+        "amountCents": 29700,
+        "currency": "brl",
+        "billingCycle": "monthly",
+        "livemode": false,
+        "provisioningProfile": false,
+        "testMode": true,
+        "plan": "funcionario"
+      },
+      "result": "ok",
+      "error": null
+    }
+  ],
+  "site_db": {
+    "hire_request_count": 1,
+    "hire_request": [
+      {
+        "id": "96003b00-b175-4ba5-b5dc-2e361a9b124b",
+        "createdAt": 1798862822327,
+        "updatedAt": 1798862822438,
+        "requestKey": "75e8022b-b1da-4922-93ee-1444baa13beb",
+        "companyName": "Padaria Aurora",
+        "status": "pronto",
+        "companyId": "11111111-1111-4111-8111-111111111111",
+        "paymentLinkId": "plink_test_ana_e2e_1",
+        "paymentLinkUrl": "https://buy.stripe.com/test_ana_e2e_link?client_reference_id=11111111-1111-4111-8111-111111111111",
+        "amountCents": 29700,
+        "currency": "brl",
+        "billingCycle": "monthly",
+        "testMode": 1,
+        "errorCode": null
+      }
+    ],
+    "human_contact_count": 1,
+    "human_contact": [
+      {
+        "id": "e1f499c7-dc15-490f-b29a-239a4ccd5a3d",
+        "createdAt": 1798862824534,
+        "companyName": "Mercado Bom Preço",
+        "message": "Quero entender antes de contratar.",
+        "consentContact": 1,
+        "status": "novo"
+      }
+    ]
+  },
+  "limits": [
+    "Stripe real e Paperclip real nao chamados; E2E local com mocks e Platform Admin local do PR #491",
+    "Sem merge e sem deploy; rede privada site <-> Platform Admin e segredos PENDENTES de deploy autorizado"
+  ]
+}

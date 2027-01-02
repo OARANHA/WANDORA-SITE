@@ -1,0 +1,35 @@
+{
+  "homeCta": "Quero contratar a Ana",
+  "homeCtaHref": "/contratar",
+  "intro": {
+    "expression": "happy",
+    "bubble": "Oi! Eu sou a Ana. Vou te fazer três perguntas rápidas, uma por vez, e já deixo seu link de pagamento pronto. Pode ser?",
+    "priceChip": "Plano da Ana R$ 297/mês"
+  },
+  "questionName": {
+    "expression": "happy",
+    "bubble": "Primeiro: como você se chama?",
+    "question": "COMO VOCÊ SE CHAMA?"
+  },
+  "questionCompany": {
+    "expression": "thinking",
+    "bubble": "Prazer, Maria! Agora me conta: qual é o nome da sua empresa?",
+    "question": "QUAL É O NOME DA SUA EMPRESA?"
+  },
+  "questionEmail": {
+    "expression": "thinking",
+    "bubble": "Quase lá! Qual é o seu melhor e-mail?",
+    "question": "QUAL É O SEU MELHOR E-MAIL?"
+  },
+  "done": {
+    "expression": "happy",
+    "bubble": "Prontinho, Maria! Sua empresa já está cadastrada e o link de pagamento está pronto. O plano é R$ 297/mês.",
+    "cardText": "TUDO PRONTO PRONTO, MARIA! PLANO ESCOLHIDO FUNCIONÁRIO DIGITAL R$ 297/mês Um funcionário digital trabalhando pela sua empresa Painel do dono para acompanhar e aprovar Cancele quando quiser Empresa cadastrada: Padaria Aurora Ir para o pagamento seguro Pagamento em ambiente de teste — nenhuma cobrança real será feita. O valor de R$ 297/mês aparece antes de você digitar os dados do cartão.",
+    "paymentHref": "https://buy.stripe.com/test_ana_e2e_link?client_reference_id=11111111-1111-4111-8111-111111111111",
+    "testModeNote": "Pagamento em ambiente de teste — nenhuma cobrança real será feita."
+  },
+  "human": {
+    "message": "Recebemos! Uma pessoa da Wandora vai falar com você."
+  },
+  "consoleErrors": []
+}
