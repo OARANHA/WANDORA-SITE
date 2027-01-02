@@ -1,0 +1,17 @@
+# Overlay opcional para a jornada da Ana (sem deploy nesta fatia).
+# Compartilha a rede privada wandora-hire com o Platform Admin e monta o
+# mesmo token de serviço em arquivo read-only (0600 no host).
+services:
+  site:
+    environment:
+      WANDORA_HIRE_INTAKE_URL: ${WANDORA_HIRE_INTAKE_URL:-http://wandora-platform-admin:8790/internal/v1/platform/intake/elus360-hire}
+      WANDORA_HIRE_INTAKE_TOKEN_FILE: /run/secrets/site_hire_intake_token
+    volumes:
+      - ${WANDORA_HIRE_INTAKE_TOKEN_HOST_FILE:?set WANDORA_HIRE_INTAKE_TOKEN_HOST_FILE}:/run/secrets/site_hire_intake_token:ro
+    networks:
+      - wandora-hire
+
+networks:
+  wandora-hire:
+    name: wandora-hire
+    external: true

@@ -32,8 +32,8 @@ const PLANS: Plan[] = [
       "Autonomia com limites — o que importa sobe pra você aprovar",
       "Aprende a sua operação e melhora com o tempo",
     ],
-    cta: "Contratar funcionário",
-    href: CHECKOUT.funcionario || "#diagnostico",
+    cta: "Quero contratar a Ana",
+    href: "/contratar",
   },
   {
     name: "ELUS360",

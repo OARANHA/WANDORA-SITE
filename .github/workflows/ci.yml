@@ -27,6 +27,9 @@ jobs:
       - name: Generate Prisma client
         run: bunx prisma generate
 
+      - name: Verify Ana entry journey
+        run: node scripts/verify-ana-porta-de-entrada.mjs
+
       - name: Typecheck
         run: bun run typecheck
 

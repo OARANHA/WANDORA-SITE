@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
-export function Footer() {
+export function Footer({ home = true }: { home?: boolean }) {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
+  const anchor = (hash: string) => (home ? hash : `/${hash}`);
 
   return (
     <footer className="footer">
@@ -57,16 +58,16 @@ export function Footer() {
             <h4>Produto</h4>
             <ul>
               <li>
-                <a href="#diagnostico">Diagnóstico de IA</a>
+                <a href={anchor("#diagnostico")}>Diagnóstico de IA</a>
               </li>
               <li>
-                <a href="#equipe">Equipe de funcionários</a>
+                <a href={anchor("#equipe")}>Equipe de funcionários</a>
               </li>
               <li>
-                <a href="#o-que-e">O que é a Wandora</a>
+                <a href={anchor("#o-que-e")}>O que é a Wandora</a>
               </li>
               <li>
-                <a href="#como-funciona">Como funciona</a>
+                <a href={anchor("#como-funciona")}>Como funciona</a>
               </li>
             </ul>
           </nav>
@@ -75,13 +76,13 @@ export function Footer() {
             <h4>Info</h4>
             <ul>
               <li>
-                <a href="#faq">Dúvidas frequentes</a>
+                <a href={anchor("#faq")}>Dúvidas frequentes</a>
               </li>
               <li>
-                <a href="#faq">LGPD e privacidade</a>
+                <a href={anchor("#faq")}>LGPD e privacidade</a>
               </li>
               <li>
-                <a href="#captura">Falar com a Wandora</a>
+                <a href={anchor("#captura")}>Falar com a Wandora</a>
               </li>
             </ul>
           </nav>
@@ -90,16 +91,16 @@ export function Footer() {
             <h4>Social</h4>
             <ul>
               <li>
-                <a href="#diagnostico">WhatsApp</a>
+                <a href={anchor("#diagnostico")}>WhatsApp</a>
               </li>
               <li>
-                <a href="#topo">Instagram</a>
+                <a href={anchor("#topo")}>Instagram</a>
               </li>
               <li>
-                <a href="#topo">LinkedIn</a>
+                <a href={anchor("#topo")}>LinkedIn</a>
               </li>
               <li>
-                <a href="#topo">YouTube</a>
+                <a href={anchor("#topo")}>YouTube</a>
               </li>
             </ul>
           </nav>

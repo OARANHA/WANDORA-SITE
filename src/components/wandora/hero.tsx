@@ -33,8 +33,8 @@ export function Hero({
           </p>
 
           <div className="hero-ctas">
-            <a href="#diagnostico" className="btn-hard">
-              Descobrir quem contratar
+            <a href="/contratar" className="btn-hard">
+              Quero contratar a Ana
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </a>
             <a href="#equipe" className="btn-paper">

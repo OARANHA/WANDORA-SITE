@@ -34,3 +34,15 @@ export const CHECKOUT = {
   funcionario: "https://buy.stripe.com/test_aFadRa4Cn00T27P0Ag4Vy00",
   elus360: "https://buy.stripe.com/test_9B6cN6d8TcNF8wd4Qw4Vy01",
 } as const;
+
+// Porta de entrada conduzida pela Ana: três perguntas, empresa criada e
+// link de pagamento do plano Funcionário Digital (R$ 297/mês, modo teste).
+export const ANA_HIRE = {
+  planName: "Funcionário Digital",
+  priceLabel: "R$ 297/mês",
+  amountCents: 29700,
+  currency: "brl",
+  billingCycle: "monthly",
+  intakePath: "/api/wandora/contratar",
+  humanPath: "/api/wandora/falar-com-gente",
+} as const;
