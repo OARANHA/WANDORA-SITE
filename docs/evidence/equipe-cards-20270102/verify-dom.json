@@ -29,13 +29,13 @@
           "x": 140,
           "y": 2390,
           "w": 300,
-          "h": 609
+          "h": 632
         }
       },
       {
         "testid": "team-card-vega",
         "name": "Vega",
-        "role": "Vendas",
+        "role": "Prospecção ativa",
         "badge": "Em breve",
         "price": null,
         "ctaText": "Em breve",
@@ -54,13 +54,13 @@
           "x": 460,
           "y": 2390,
           "w": 300,
-          "h": 609
+          "h": 632
         }
       },
       {
         "testid": "team-card-noe",
         "name": "Noé",
-        "role": "Rotina e operação",
+        "role": "Financeiro",
         "badge": "Em breve",
         "price": null,
         "ctaText": "Em breve",
@@ -79,13 +79,13 @@
           "x": 780,
           "y": 2390,
           "w": 300,
-          "h": 609
+          "h": 632
         }
       },
       {
         "testid": "team-card-iris",
         "name": "Íris",
-        "role": "Painel e dados",
+        "role": "Inteligência do negócio",
         "badge": "Em breve",
         "price": null,
         "ctaText": "Em breve",
@@ -104,13 +104,13 @@
           "x": 1100,
           "y": 2390,
           "w": 300,
-          "h": 609
+          "h": 632
         }
       },
       {
         "testid": "team-card-fenix",
         "name": "Fênix",
-        "role": "Resgate de conversas",
+        "role": "Resgate de clientes",
         "badge": "Em breve",
         "price": null,
         "ctaText": "Em breve",
@@ -129,7 +129,7 @@
           "x": 1420,
           "y": 2390,
           "w": 300,
-          "h": 609
+          "h": 632
         }
       }
     ],
@@ -181,13 +181,13 @@
           "x": 20,
           "y": 4006,
           "w": 300,
-          "h": 609
+          "h": 632
         }
       },
       {
         "testid": "team-card-vega",
         "name": "Vega",
-        "role": "Vendas",
+        "role": "Prospecção ativa",
         "badge": "Em breve",
         "price": null,
         "ctaText": "Em breve",
@@ -206,13 +206,13 @@
           "x": 340,
           "y": 4006,
           "w": 300,
-          "h": 609
+          "h": 632
         }
       },
       {
         "testid": "team-card-noe",
         "name": "Noé",
-        "role": "Rotina e operação",
+        "role": "Financeiro",
         "badge": "Em breve",
         "price": null,
         "ctaText": "Em breve",
@@ -231,13 +231,13 @@
           "x": 660,
           "y": 4006,
           "w": 300,
-          "h": 609
+          "h": 632
         }
       },
       {
         "testid": "team-card-iris",
         "name": "Íris",
-        "role": "Painel e dados",
+        "role": "Inteligência do negócio",
         "badge": "Em breve",
         "price": null,
         "ctaText": "Em breve",
@@ -256,13 +256,13 @@
           "x": 980,
           "y": 4006,
           "w": 300,
-          "h": 609
+          "h": 632
         }
       },
       {
         "testid": "team-card-fenix",
         "name": "Fênix",
-        "role": "Resgate de conversas",
+        "role": "Resgate de clientes",
         "badge": "Em breve",
         "price": null,
         "ctaText": "Em breve",
@@ -281,7 +281,7 @@
           "x": 1300,
           "y": 4006,
           "w": 300,
-          "h": 609
+          "h": 632
         }
       }
     ],

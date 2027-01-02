@@ -82,6 +82,18 @@ check(team.includes(">Em breve<") || team.includes("\n                    Em bre
 check(team.includes("Lançamento em breve"), "texto de lançamento em breve ausente");
 check(!team.includes('href="#diagnostico"'), "cards não podem cair no diagnóstico como se fosse contratação");
 
+// 3b) Textos novos por função (nada que a Ana já entrega hoje).
+const roleChecks = [
+  ["vega", "Prospecção ativa", "Vai atrás de cliente novo"],
+  ["noe", "Financeiro", "Vai cuidar de contas a pagar e receber"],
+  ["iris", "Inteligência do negócio", "Vai mostrar onde você vende e onde perde"],
+  ["fenix", "Resgate de clientes", "Vai recuperar cliente que sumiu"],
+];
+for (const [id, role, skill] of roleChecks) {
+  check(team.includes(`role: "${role}"`), `papel novo de ${id} ausente: ${role}`);
+  check(team.includes(`"${skill}"`), `habilidade nova de ${id} ausente: ${skill}`);
+}
+
 // 4) Card Sob medida removido.
 check(!/Sob medida/i.test(team), "card Sob medida deve estar removido");
 check(!/Sob encomenda/i.test(team), "selo Sob encomenda deve estar removido");

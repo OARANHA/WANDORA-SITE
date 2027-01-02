@@ -67,6 +67,10 @@ check(pricing.includes("Precisa só do sistema de atendimento?"), "anúncio leve
 check(pricing.includes("Conheça o ELUS360"), "convite para conhecer o ELUS360 ausente na Wandora");
 check(pricing.includes('href="/elus360"'), "porta lateral deve apontar para /elus360");
 check(pricing.includes('data-testid="elus360-side-door"'), "marcador da porta lateral ausente");
+check(!/CRM/i.test(pricing), "Wandora não deve anunciar CRM incluso no plano");
+const footerWandora = footer.slice(footer.indexOf('<footer className="footer">'));
+check(!/ELUS360/i.test(footerWandora), "Wandora não deve nomear o ELUS360 fora da porta lateral");
+check(!footerWandora.includes("/elus360"), "rodapé da Wandora não deve linkar /elus360 fora da porta lateral");
 check(pricing.includes('cta: "Quero contratar a Ana"') && pricing.includes('href: "/contratar"'), "plano da Ana deve continuar sendo a oferta principal");
 check(!pricing.includes("CHECKOUT.elus360"), "Wandora não deve vender ELUS360 direto no checkout");
 check(!pricing.includes("CHECKOUT.funcionario"), "plano da Ana não pode cair no Payment Link estático");
