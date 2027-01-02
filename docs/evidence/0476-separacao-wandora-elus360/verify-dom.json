@@ -1,0 +1,89 @@
+{
+  "desktop": {
+    "home": {
+      "title": "Wandora — Seu próximo parceiro de equipe",
+      "h1": "Seu próximo parceiro de equipe.",
+      "heroHasCpf": false,
+      "slogan": true,
+      "sideDoor": "Porta lateralPrecisa só do sistema de atendimento?Conheça o ELUS360",
+      "sideDoorHref": "/elus360",
+      "anaCtaHref": "/contratar",
+      "priceCards": [
+        "RecomendadoWandora · a contratação completaFuncionário DigitalR$ 297/mêsou R$ 2.970/ano — 2 meses grátisUm funcionário d"
+      ],
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "brokenImages": []
+    },
+    "elus": {
+      "title": "ELUS360 — Sistema de atendimento no WhatsApp com CRM",
+      "h1": "Seu atendimento no WhatsApp em ordem.",
+      "mascot": true,
+      "mascotExpression": "happy",
+      "bubble": "Oi! Eu sou o Félix. Eu respondo no WhatsApp e deixo o seu CRM em dia enquanto você cuida do negócio.",
+      "priceHero": "Plano ELUS360R$ 219/mêscancele quando quiser",
+      "pricePlan": "R$ 219/mês",
+      "has219": true,
+      "checkoutHref": "https://buy.stripe.com/test_9B6cN6d8TcNF8wd4Qw4Vy01",
+      "checkoutHrefs": [
+        "https://buy.stripe.com/test_9B6cN6d8TcNF8wd4Qw4Vy01",
+        "https://buy.stripe.com/test_9B6cN6d8TcNF8wd4Qw4Vy01"
+      ],
+      "anaInvite": "WandoraTambém quer alguém cuidando do atendimento por você?Conheça a Ana",
+      "anaInviteHref": "/contratar",
+      "testNote": "Pagamento em ambiente de teste — nenhuma cobrança real será feita.",
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "brokenImages": []
+    },
+    "logs": [
+      {
+        "type": "console",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      }
+    ]
+  },
+  "mobile": {
+    "home": {
+      "title": "Wandora — Seu próximo parceiro de equipe",
+      "h1": "Seu próximo parceiro de equipe.",
+      "heroHasCpf": false,
+      "slogan": true,
+      "sideDoor": "Porta lateralPrecisa só do sistema de atendimento?Conheça o ELUS360",
+      "sideDoorHref": "/elus360",
+      "anaCtaHref": "/contratar",
+      "priceCards": [
+        "RecomendadoWandora · a contratação completaFuncionário DigitalR$ 297/mêsou R$ 2.970/ano — 2 meses grátisUm funcionário d"
+      ],
+      "overflowX": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "brokenImages": []
+    },
+    "elus": {
+      "title": "ELUS360 — Sistema de atendimento no WhatsApp com CRM",
+      "h1": "Seu atendimento no WhatsApp em ordem.",
+      "mascot": true,
+      "mascotExpression": "happy",
+      "bubble": "Oi! Eu sou o Félix. Eu respondo no WhatsApp e deixo o seu CRM em dia enquanto você cuida do negócio.",
+      "priceHero": "Plano ELUS360R$ 219/mêscancele quando quiser",
+      "pricePlan": "R$ 219/mês",
+      "has219": true,
+      "checkoutHref": "https://buy.stripe.com/test_9B6cN6d8TcNF8wd4Qw4Vy01",
+      "checkoutHrefs": [
+        "https://buy.stripe.com/test_9B6cN6d8TcNF8wd4Qw4Vy01",
+        "https://buy.stripe.com/test_9B6cN6d8TcNF8wd4Qw4Vy01"
+      ],
+      "anaInvite": "WandoraTambém quer alguém cuidando do atendimento por você?Conheça a Ana",
+      "anaInviteHref": "/contratar",
+      "testNote": "Pagamento em ambiente de teste — nenhuma cobrança real será feita.",
+      "overflowX": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "brokenImages": []
+    },
+    "logs": []
+  }
+}

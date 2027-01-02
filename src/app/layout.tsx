@@ -22,9 +22,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Wandora — Funcionários Digitais com IA para a sua empresa",
+  title: "Wandora — Seu próximo parceiro de equipe",
   description:
-    "A Wandora permite que pequenas e médias empresas contratem, treinem, gerenciem e avaliem Funcionários Digitais com IA — trabalhando junto com as equipes humanas. Faça o diagnóstico gratuito e descubra qual funcionário digital a sua empresa deve contratar primeiro.",
+    "A Wandora é o seu próximo parceiro de equipe: funcionários digitais com IA que atendem, vendem e organizam a operação junto com o seu time humano. Faça o diagnóstico gratuito e descubra por onde começar.",
   keywords: [
     "Wandora",
     "Funcionários Digitais",
@@ -39,18 +39,18 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Wandora" }],
   openGraph: {
-    title: "Wandora — Funcionários Digitais com IA",
+    title: "Wandora — Seu próximo parceiro de equipe",
     description:
-      "Contrate, treine, gerencie e avalie funcionários digitais com IA junto com o seu time humano. Diagnóstico gratuito em 7 perguntas.",
+      "Funcionários digitais com IA trabalhando junto com o seu time humano. Diagnóstico gratuito em 7 perguntas.",
     siteName: "Wandora",
     locale: "pt_BR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wandora — Funcionários Digitais com IA",
+    title: "Wandora — Seu próximo parceiro de equipe",
     description:
-      "Contrate, treine, gerencie e avalie funcionários digitais com IA junto com o seu time humano. Diagnóstico gratuito em 7 perguntas.",
+      "Funcionários digitais com IA trabalhando junto com o seu time humano. Diagnóstico gratuito em 7 perguntas.",
   },
 };
 

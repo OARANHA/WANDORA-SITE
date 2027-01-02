@@ -33,6 +33,9 @@ jobs:
       - name: Verify Wandora cursor
         run: node scripts/verify-cursor.mjs
 
+      - name: Verify Wandora-ELUS360 separation
+        run: node scripts/verify-separacao-wandora-elus360.mjs
+
       - name: Typecheck
         run: bun run typecheck
 
