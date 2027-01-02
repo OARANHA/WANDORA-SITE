@@ -3366,7 +3366,8 @@ html.wandora-cursor-active * {
   color: var(--ink-60);
 }
 
-.hire-field input {
+.hire-field input,
+.hire-field select {
   width: 100%;
   padding: 14px 15px;
   border: var(--border);
@@ -3383,9 +3384,22 @@ html.wandora-cursor-active * {
   font-weight: 500;
 }
 
-.hire-field input:focus {
+.hire-field input:focus,
+.hire-field select:focus {
   outline: none;
   box-shadow: 0 0 0 4px rgba(210, 232, 35, 0.6);
+}
+
+.hire-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .hire-profile-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .hire-honeypot {

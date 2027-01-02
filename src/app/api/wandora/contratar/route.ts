@@ -9,6 +9,34 @@ export const runtime = "nodejs";
 const CONTROL_CHARS = /[\u0000-\u001f\u007f]/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+const safeText = (min: number, max: number) =>
+  z
+    .string()
+    .trim()
+    .min(min)
+    .max(max)
+    .refine((value) => !CONTROL_CHARS.test(value));
+
+const companyProfileSchema = z.object({
+  organizationDisplayName: safeText(1, 120),
+  entityType: z.enum(["pj", "pf"]),
+  legalName: safeText(1, 160),
+  taxId: safeText(11, 18),
+  responsibleName: safeText(1, 120),
+  contactEmail: z.string().trim().email().max(254).refine((value) => !CONTROL_CHARS.test(value)),
+  phone: safeText(8, 32),
+  postalCode: safeText(8, 9),
+  addressLine1: safeText(1, 180),
+  addressNumber: safeText(1, 32),
+  addressComplement: z.string().trim().max(120).refine((value) => !CONTROL_CHARS.test(value)).optional().default(""),
+  district: safeText(1, 120),
+  city: safeText(1, 120),
+  stateCode: z.string().trim().length(2).refine((value) => /^[A-Za-z]{2}$/.test(value)),
+  website: z.string().trim().max(512).refine((value) => !CONTROL_CHARS.test(value)).optional().default(""),
+  businessSegment: z.string().trim().max(120).refine((value) => !CONTROL_CHARS.test(value)).optional().default(""),
+  timezone: z.string().trim().max(64).regex(/^[A-Za-z_]+(?:\/[A-Za-z0-9_+\-]+)+$/),
+});
+
 const bodySchema = z.object({
   requestKey: z
     .string()
@@ -18,6 +46,7 @@ const bodySchema = z.object({
   companyName: z.string().trim().min(2).max(160).refine((value) => !CONTROL_CHARS.test(value)),
   email: z.string().trim().email().max(254).refine((value) => !CONTROL_CHARS.test(value)),
   website: z.string().max(300).optional().default(""),
+  companyProfile: companyProfileSchema,
 });
 
 type IntakePaymentLink = {
@@ -28,6 +57,7 @@ type IntakePaymentLink = {
   billingCycle?: string;
   testMode?: boolean;
   productName?: string;
+  provisioningProfile?: boolean;
 };
 
 const GENERIC_ERROR = "Não consegui preparar o pagamento agora. Tente novamente em instantes.";
@@ -57,6 +87,12 @@ export async function POST(request: Request) {
   }
   const data = parsed.data;
   if (data.website.trim() !== "") {
+    return NextResponse.json(
+      { error: "Revise os dados do cadastro e tente novamente." },
+      { status: 400 },
+    );
+  }
+  if (data.companyProfile.contactEmail.toLowerCase() !== data.email.toLowerCase()) {
     return NextResponse.json(
       { error: "Revise os dados do cadastro e tente novamente." },
       { status: 400 },
@@ -121,6 +157,7 @@ export async function POST(request: Request) {
           companyName: data.companyName,
           email: data.email,
           website: "",
+          companyProfile: data.companyProfile,
         }),
         redirect: "error",
         cache: "no-store",
@@ -180,7 +217,8 @@ export async function POST(request: Request) {
       link.amountCents === ANA_HIRE.amountCents &&
       link.currency === ANA_HIRE.currency &&
       link.billingCycle === ANA_HIRE.billingCycle &&
-      link.testMode === true;
+      link.testMode === true &&
+      link.provisioningProfile === true;
 
     if (!validLink || !linkUrl || !link.url) {
       await db.hireRequest

@@ -17,7 +17,26 @@ import { Nav } from "@/components/wandora/nav";
 import { ANA_HIRE } from "@/lib/wandora/config";
 
 type QuestionKey = "name" | "companyName" | "email";
-type Phase = "intro" | "question" | "loading" | "done" | "error";
+type Phase = "intro" | "question" | "profile" | "loading" | "done" | "error";
+
+type ProfileFieldKey =
+  | "entityType"
+  | "legalName"
+  | "taxId"
+  | "responsibleName"
+  | "phone"
+  | "postalCode"
+  | "addressLine1"
+  | "addressNumber"
+  | "addressComplement"
+  | "district"
+  | "city"
+  | "stateCode"
+  | "businessSegment";
+
+type CompanyProfileForm = Record<ProfileFieldKey, string> & {
+  entityType: "pj" | "pf";
+};
 
 type Question = {
   key: QuestionKey;
@@ -68,6 +87,16 @@ const QUESTIONS: Question[] = [
 ];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TIMEZONE_RE = /^[A-Za-z_]+(?:\/[A-Za-z0-9_+\-]+)+$/;
+
+function browserTimezone(): string {
+  try {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return typeof zone === "string" && TIMEZONE_RE.test(zone) ? zone : "America/Sao_Paulo";
+  } catch {
+    return "America/Sao_Paulo";
+  }
+}
 
 type HireResult = {
   companyId: string;
@@ -95,6 +124,21 @@ export default function ContratarPage() {
     name: "",
     companyName: "",
     email: "",
+  });
+  const [profile, setProfile] = useState<CompanyProfileForm>({
+    entityType: "pj",
+    legalName: "",
+    taxId: "",
+    responsibleName: "",
+    phone: "",
+    postalCode: "",
+    addressLine1: "",
+    addressNumber: "",
+    addressComplement: "",
+    district: "",
+    city: "",
+    stateCode: "",
+    businessSegment: "",
   });
   const [fieldError, setFieldError] = useState("");
   const [apiError, setApiError] = useState("");
@@ -138,6 +182,8 @@ export default function ContratarPage() {
     if (step === 0) bubble = "Primeiro: como você se chama?";
     else if (step === 1) bubble = `Prazer, ${firstName}! Agora me conta: qual é o nome da sua empresa?`;
     else bubble = "Quase lá! Qual é o seu melhor e-mail?";
+  } else if (phase === "profile") {
+    bubble = "Agora me conta os dados da empresa para a nota e para o seu acesso. É rapidinho.";
   } else if (phase === "loading") {
     bubble = "Deixa eu preparar o seu link de pagamento…";
   } else if (phase === "done") {
@@ -151,6 +197,22 @@ export default function ContratarPage() {
       ? "happy"
       : "thinking";
 
+  function validateProfile(): string | null {
+    if (profile.legalName.trim().length < 1) return "Informe a razão social ou o nome completo.";
+    if (profile.responsibleName.trim().length < 1) return "Informe o nome do responsável.";
+    const tax = profile.taxId.replace(/[^0-9A-Za-z]/g, "");
+    if (profile.entityType === "pf" && !/^\d{11}$/.test(tax)) return "Confira o CPF (11 dígitos).";
+    if (profile.entityType === "pj" && !/^[0-9A-Za-z]{12}\d{2}$/.test(tax)) return "Confira o CNPJ (14 dígitos).";
+    if (profile.phone.replace(/\D/g, "").length < 8) return "Informe um telefone ou WhatsApp válido.";
+    if (!/^\d{8}$/.test(profile.postalCode.replace(/\D/g, ""))) return "Confira o CEP (8 dígitos).";
+    if (profile.addressLine1.trim().length < 1) return "Informe o endereço.";
+    if (profile.addressNumber.trim().length < 1) return "Informe o número do endereço.";
+    if (profile.district.trim().length < 1) return "Informe o bairro.";
+    if (profile.city.trim().length < 1) return "Informe a cidade.";
+    if (!/^[A-Za-z]{2}$/.test(profile.stateCode.trim())) return "Informe a UF com duas letras. Ex.: SP.";
+    return null;
+  }
+
   function validateCurrent(): string | null {
     if (!current) return null;
     const value = answers[current.key].trim();
@@ -161,9 +223,34 @@ export default function ContratarPage() {
   }
 
   async function submitHire() {
+    const profileError = validateProfile();
+    if (profileError) {
+      setFieldError(profileError);
+      setPhase("profile");
+      return;
+    }
     setPhase("loading");
     setApiError("");
     if (!requestKeyRef.current) requestKeyRef.current = createRequestKey();
+    const companyProfile = {
+      organizationDisplayName: answers.companyName.trim(),
+      entityType: profile.entityType,
+      legalName: profile.legalName.trim(),
+      taxId: profile.taxId.trim(),
+      responsibleName: profile.responsibleName.trim(),
+      contactEmail: answers.email.trim().toLowerCase(),
+      phone: profile.phone.trim(),
+      postalCode: profile.postalCode.trim(),
+      addressLine1: profile.addressLine1.trim(),
+      addressNumber: profile.addressNumber.trim(),
+      addressComplement: profile.addressComplement.trim(),
+      district: profile.district.trim(),
+      city: profile.city.trim(),
+      stateCode: profile.stateCode.trim().toUpperCase(),
+      website: "",
+      businessSegment: profile.businessSegment.trim(),
+      timezone: browserTimezone(),
+    };
     try {
       const response = await fetch(ANA_HIRE.intakePath, {
         method: "POST",
@@ -174,6 +261,7 @@ export default function ContratarPage() {
           companyName: answers.companyName.trim(),
           email: answers.email.trim(),
           website: honeypot,
+          companyProfile,
         }),
       });
       const data = (await response.json().catch(() => ({}))) as {
@@ -213,11 +301,29 @@ export default function ContratarPage() {
       setStep(step + 1);
       return;
     }
+    setProfile((current) => ({ ...current, responsibleName: current.responsibleName || answers.name.trim() }));
+    setPhase("profile");
+  }
+
+  function handleProfileSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (phase !== "profile") return;
+    const error = validateProfile();
+    if (error) {
+      setFieldError(error);
+      return;
+    }
+    setFieldError("");
     void submitHire();
   }
 
   function handleBack() {
     setFieldError("");
+    if (phase === "profile") {
+      setPhase("question");
+      setStep(2);
+      return;
+    }
     if (step > 0) setStep(step - 1);
     else setPhase("intro");
   }
@@ -419,18 +525,18 @@ export default function ContratarPage() {
           <section className="hire-card" aria-label="Cadastro guiado pela Ana">
             {phase === "intro" && (
               <div className="hire-intro" data-testid="ana-hire-intro">
-                <span className="hire-eyebrow">Mini-cadastro · 3 perguntas</span>
+                <span className="hire-eyebrow">Mini-cadastro · 3 perguntas + dados da empresa</span>
                 <h2 className="hire-question">Vamos contratar a Ana?</h2>
                 <p className="hire-muted">
                   A Ana pergunta o seu nome, o nome da sua empresa e o seu
-                  e-mail. Em seguida, ela já deixa o seu link de pagamento
-                  pronto, com o valor de {ANA_HIRE.priceLabel} visível antes do
-                  cartão.
+                  e-mail. Depois, você completa os dados da empresa para a nota
+                  e o seu acesso, e ela já deixa o seu link de pagamento pronto,
+                  com o valor de {ANA_HIRE.priceLabel} visível antes do cartão.
                 </p>
                 <ul className="hire-steps-list">
                   <li>
                     <Check className="h-4 w-4" aria-hidden="true" /> Uma pergunta
-                    por vez, sem formulário comprido
+                    por vez, e depois os dados da empresa
                   </li>
                   <li>
                     <Check className="h-4 w-4" aria-hidden="true" /> Sua empresa
@@ -527,7 +633,235 @@ export default function ContratarPage() {
                     Voltar
                   </button>
                   <button type="submit" className="btn-hard">
-                    {step === 2 ? "Preparar meu pagamento" : "Continuar"}
+                    Continuar
+                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {phase === "profile" && (
+              <form
+                className="hire-form"
+                onSubmit={handleProfileSubmit}
+                noValidate
+                data-testid="ana-profile-form"
+              >
+                <div className="hire-ask">
+                  <span className="hire-ask-icon" aria-hidden="true">
+                    <Building2 className="h-5 w-5" />
+                  </span>
+                  <h2 className="hire-question">Dados da empresa</h2>
+                </div>
+
+                <div className="hire-profile-grid">
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-entity">Tipo de cadastro</label>
+                    <select
+                      id="ana-profile-entity"
+                      value={profile.entityType}
+                      onChange={(event) =>
+                        setProfile({ ...profile, entityType: event.target.value as "pj" | "pf" })
+                      }
+                      required
+                    >
+                      <option value="pj">Pessoa jurídica (CNPJ)</option>
+                      <option value="pf">Pessoa física (CPF)</option>
+                    </select>
+                  </div>
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-legalName">Razão social ou nome completo</label>
+                    <input
+                      id="ana-profile-legalName"
+                      type="text"
+                      value={profile.legalName}
+                      onChange={(event) => {
+                        setProfile({ ...profile, legalName: event.target.value });
+                        if (fieldError) setFieldError("");
+                      }}
+                      maxLength={160}
+                      autoComplete="organization"
+                      required
+                    />
+                  </div>
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-taxId">CNPJ ou CPF</label>
+                    <input
+                      id="ana-profile-taxId"
+                      type="text"
+                      value={profile.taxId}
+                      onChange={(event) => {
+                        setProfile({ ...profile, taxId: event.target.value });
+                        if (fieldError) setFieldError("");
+                      }}
+                      maxLength={18}
+                      inputMode="numeric"
+                      required
+                    />
+                  </div>
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-responsibleName">Responsável</label>
+                    <input
+                      id="ana-profile-responsibleName"
+                      type="text"
+                      value={profile.responsibleName}
+                      onChange={(event) => {
+                        setProfile({ ...profile, responsibleName: event.target.value });
+                        if (fieldError) setFieldError("");
+                      }}
+                      maxLength={120}
+                      autoComplete="name"
+                      required
+                    />
+                  </div>
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-phone">Telefone ou WhatsApp</label>
+                    <input
+                      id="ana-profile-phone"
+                      type="tel"
+                      value={profile.phone}
+                      onChange={(event) => {
+                        setProfile({ ...profile, phone: event.target.value });
+                        if (fieldError) setFieldError("");
+                      }}
+                      maxLength={32}
+                      autoComplete="tel"
+                      required
+                    />
+                  </div>
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-postalCode">CEP</label>
+                    <input
+                      id="ana-profile-postalCode"
+                      type="text"
+                      value={profile.postalCode}
+                      onChange={(event) => {
+                        setProfile({ ...profile, postalCode: event.target.value });
+                        if (fieldError) setFieldError("");
+                      }}
+                      maxLength={9}
+                      inputMode="numeric"
+                      autoComplete="postal-code"
+                      required
+                    />
+                  </div>
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-addressLine1">Endereço</label>
+                    <input
+                      id="ana-profile-addressLine1"
+                      type="text"
+                      value={profile.addressLine1}
+                      onChange={(event) => {
+                        setProfile({ ...profile, addressLine1: event.target.value });
+                        if (fieldError) setFieldError("");
+                      }}
+                      maxLength={180}
+                      autoComplete="address-line1"
+                      required
+                    />
+                  </div>
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-addressNumber">Número</label>
+                    <input
+                      id="ana-profile-addressNumber"
+                      type="text"
+                      value={profile.addressNumber}
+                      onChange={(event) => {
+                        setProfile({ ...profile, addressNumber: event.target.value });
+                        if (fieldError) setFieldError("");
+                      }}
+                      maxLength={32}
+                      required
+                    />
+                  </div>
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-addressComplement">Complemento (opcional)</label>
+                    <input
+                      id="ana-profile-addressComplement"
+                      type="text"
+                      value={profile.addressComplement}
+                      onChange={(event) => setProfile({ ...profile, addressComplement: event.target.value })}
+                      maxLength={120}
+                    />
+                  </div>
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-district">Bairro</label>
+                    <input
+                      id="ana-profile-district"
+                      type="text"
+                      value={profile.district}
+                      onChange={(event) => {
+                        setProfile({ ...profile, district: event.target.value });
+                        if (fieldError) setFieldError("");
+                      }}
+                      maxLength={120}
+                      required
+                    />
+                  </div>
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-city">Cidade</label>
+                    <input
+                      id="ana-profile-city"
+                      type="text"
+                      value={profile.city}
+                      onChange={(event) => {
+                        setProfile({ ...profile, city: event.target.value });
+                        if (fieldError) setFieldError("");
+                      }}
+                      maxLength={120}
+                      autoComplete="address-level2"
+                      required
+                    />
+                  </div>
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-stateCode">UF</label>
+                    <input
+                      id="ana-profile-stateCode"
+                      type="text"
+                      value={profile.stateCode}
+                      onChange={(event) => {
+                        setProfile({ ...profile, stateCode: event.target.value.toUpperCase() });
+                        if (fieldError) setFieldError("");
+                      }}
+                      maxLength={2}
+                      autoComplete="address-level1"
+                      required
+                    />
+                  </div>
+                  <div className="hire-field">
+                    <label htmlFor="ana-profile-businessSegment">Segmento (opcional)</label>
+                    <input
+                      id="ana-profile-businessSegment"
+                      type="text"
+                      value={profile.businessSegment}
+                      onChange={(event) => setProfile({ ...profile, businessSegment: event.target.value })}
+                      maxLength={120}
+                    />
+                  </div>
+                </div>
+
+                <input
+                  type="text"
+                  name="website"
+                  value={honeypot}
+                  onChange={(event) => setHoneypot(event.target.value)}
+                  className="hire-honeypot"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
+
+                <p className="hire-error" role="alert">
+                  {fieldError}
+                </p>
+
+                <div className="hire-actions">
+                  <button type="button" className="hire-back" onClick={handleBack}>
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    Voltar
+                  </button>
+                  <button type="submit" className="btn-hard">
+                    Preparar meu pagamento
                     <ArrowRight className="h-5 w-5" aria-hidden="true" />
                   </button>
                 </div>
@@ -550,12 +884,9 @@ export default function ContratarPage() {
                   <button
                     type="button"
                     className="btn-paper"
-                    onClick={() => {
-                      setPhase("question");
-                      setStep(2);
-                    }}
+                    onClick={() => setPhase("profile")}
                   >
-                    Revisar respostas
+                    Revisar dados
                   </button>
                   <button type="button" className="btn-hard" onClick={() => void submitHire()}>
                     Tentar de novo

@@ -66,6 +66,24 @@ for (const label of [
 ]) {
   check(page.includes(label), `pergunta ausente: ${label}`);
 }
+check(page.includes('data-testid="ana-profile-form"'), "formulário de dados da empresa ausente");
+check(page.includes("Dados da empresa"), "etapa de dados da empresa ausente");
+for (const label of [
+  "Razão social ou nome completo",
+  "CNPJ ou CPF",
+  "Responsável",
+  "Telefone ou WhatsApp",
+  "CEP",
+  "Endereço",
+  "Número",
+  "Bairro",
+  "Cidade",
+  "UF",
+  "Tipo de cadastro",
+]) {
+  check(page.includes(label), `campo do perfil da empresa ausente: ${label}`);
+}
+check(page.includes("Preparar meu pagamento"), "botão final de preparar pagamento ausente");
 check(page.includes("Pergunta {step + 1} de 3"), "indicador de uma pergunta por vez ausente");
 check(page.includes('data-testid="ana-question-form"'), "formulário de pergunta ausente");
 check(page.includes("Quero falar com gente antes"), "caminho menor para falar com gente ausente");
@@ -92,6 +110,10 @@ check(contractRoute.includes("link.testMode === true"), "rota deve recusar link 
 check(contractRoute.includes('linkUrl.hostname === "buy.stripe.com"'), "rota deve exigir domínio de link de pagamento");
 check(contractRoute.includes('linkUrl.searchParams.get("client_reference_id") === companyId'), "rota deve exigir link amarrado à empresa");
 check(contractRoute.includes('data.website.trim() !== ""'), "rota deve rejeitar honeypot preenchido");
+check(contractRoute.includes("companyProfileSchema"), "rota deve validar o perfil completo da empresa");
+check(contractRoute.includes("companyProfile: data.companyProfile"), "rota deve enviar o perfil completo ao intake");
+check(contractRoute.includes('companyProfile.contactEmail.toLowerCase() !== data.email.toLowerCase()'), "rota deve exigir e-mail do perfil igual ao e-mail informado");
+check(contractRoute.includes("link.provisioningProfile === true"), "rota deve exigir confirmação de perfil completo no link");
 check(contractRoute.includes("checkRateLimit"), "rota deve ter limite de tentativas");
 check(contractRoute.includes("CONTROL_CHARS"), "rota deve rejeitar caracteres de controle");
 check(!contractRoute.includes("NEXT_PUBLIC_"), "segredo/config do intake não pode ser público");
