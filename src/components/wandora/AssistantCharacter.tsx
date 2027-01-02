@@ -3,10 +3,10 @@
 import { useId } from "react";
 
 /**
- * Mascotes oficiais da casa (ADR 0472 rev. 2): uma única planta de robô.
- * Ana é a variante verde-lima da Wandora (emblema W); Félix é a variante
- * azul/roxo do escritório (emblema infinito). A expressão do visor muda só
- * olhos, sobrancelhas e boca; a geometria do corpo permanece a mesma.
+ * Mascotes oficiais da casa (ADR 0472 rev. 2).
+ * Ana (Wandora) usa a arte oficial `public/wandora/ana_logo.png` fornecida
+ * pelo Aranha em 2027-01-02. Félix (escritório) mantém a planta única em SVG
+ * (variante azul/roxo, emblema infinito), com expressões idle/thinking/happy.
  */
 
 export type AssistantCharacterVariant = "felix" | "ana";
@@ -119,6 +119,22 @@ export function AssistantCharacter({
     (variant === "felix"
       ? "Félix, assistente do escritório"
       : "Ana, assistente comercial digital");
+
+  if (variant === "ana") {
+    return (
+      <img
+        src="/wandora/ana_logo.png"
+        alt={decorative ? "" : label}
+        aria-hidden={decorative ? true : undefined}
+        className={className}
+        data-testid="assistant-character-ana"
+        data-expression={expression}
+        draggable={false}
+        width={764}
+        height={955}
+      />
+    );
+  }
 
   const happy = expression === "happy";
   const thinking = expression === "thinking";

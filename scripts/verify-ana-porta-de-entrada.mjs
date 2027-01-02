@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
@@ -22,10 +22,12 @@ const pricing = read("src/components/wandora/pricing.tsx");
 const ci = read(".github/workflows/ci.yml");
 const packageJson = JSON.parse(read("package.json"));
 
-// 1) Identidade: uma única planta, paletas oficiais, expressões de visor.
-check((character.match(/<svg\b/g) ?? []).length === 1, "AssistantCharacter deve ter exatamente um SVG (planta única)");
-check(!character.includes("<img"), "AssistantCharacter não pode usar imagem externa");
-check(!/\.(png|jpe?g|webp|gif)\b/i.test(character), "AssistantCharacter não pode referenciar asset binário de imagem");
+// 1) Identidade: Ana usa a arte oficial local; Félix mantém a planta única em SVG.
+check((character.match(/<svg\b/g) ?? []).length === 1, "Félix deve manter exatamente um SVG (planta única)");
+check(character.includes('src="/wandora/ana_logo.png"'), "Ana deve usar a arte oficial /wandora/ana_logo.png");
+check(character.includes('data-testid="assistant-character-ana"'), "variante Ana deve expor data-testid próprio");
+check(existsSync(resolve(root, "public/wandora/ana_logo.png")), "asset oficial da Ana ausente em public/wandora/ana_logo.png");
+check(!/(?:src|href)=["']https?:\/\//.test(character) && !/url\(["']?https?:\/\//.test(character), "personagem não pode carregar imagem externa");
 check(character.includes("ASSISTANT_CHARACTER_PALETTES"), "paletas oficiais ausentes");
 const anaBlock = character.slice(character.indexOf("ana: {"), character.indexOf("};", character.indexOf("ana: {")));
 for (const color of ["#d9ff08", "#e0f808", "#c0f000", "#d9fa10", "#a6d400"]) {
